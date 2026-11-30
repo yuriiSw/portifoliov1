@@ -1,0 +1,125 @@
+{
+  "meta": {
+    "siteTitle": "Yuri Woycick — Portfólio de Tecnologia",
+    "siteDescription": "Portfólio de Yuri Woycick, Analista de Suporte Júnior com experiência em Service Desk N1, gestão de ativos, dados e automação.",
+    "url": "https://yuriisw.github.io/portfolio-ultra-dark/",
+    "ogImage": "./assets/img/og-image.png",
+    "locale": "pt-BR",
+    "themeColor": "#000000",
+    "keywords": ["suporte técnico", "service desk", "dados", "automação", "desenvolvimento backend"]
+  },
+  "person": {
+    "name": "Yuri Woycick",
+    "role": "Analista de Suporte Júnior",
+    "tagline": "Tecnologia confiável, dados organizados e soluções que funcionam.",
+    "location": "São Bernardo do Campo, SP",
+    "email": "yuriwoycick@gmail.com",
+    "avatar": "./assets/img/perfil-abstrato.png",
+    "resumeUrl": "",
+    "socials": [
+      { "label": "GitHub", "url": "https://github.com/yuriiSw", "icon": "github" },
+      { "label": "LinkedIn", "url": "https://www.linkedin.com/in/yuriwds/", "icon": "linkedin" },
+      { "label": "E-mail", "url": "mailto:yuriwoycick@gmail.com", "icon": "mail" }
+    ]
+  },
+  "hero": {
+    "eyebrow": "SUPORTE • DADOS • DESENVOLVIMENTO",
+    "headline": "Tecnologia que funciona.\nExperiências que conectam.",
+    "subheadline": "Analista de Suporte Júnior com experiência em Service Desk N1, gestão de ativos, dados e automação.",
+    "primaryCta": { "label": "Ver projetos", "url": "#projetos" },
+    "secondaryCta": { "label": "Conhecer trajetória", "url": "#experiencia" }
+  },
+  "techMarquee": [
+    "Active Directory",
+    "Jira Service Management",
+    "Google Workspace",
+    "Microsoft 365",
+    "HTML",
+    "CSS",
+    "JavaScript",
+    "SQL",
+    "Python",
+    "Git",
+    "GitHub"
+  ],
+  "projects": [
+    {
+      "title": "Alerta Med",
+      "year": null,
+      "summary": "TCC com foco em acessibilidade e UX, incluindo implementação, testes, aperfeiçoamentos, MongoDB e Python.",
+      "image": "./assets/img/alerta-med.png",
+      "alt": "Cruz médica translúcida com símbolo de acessibilidade em fundo escuro",
+      "tags": ["Acessibilidade", "UX", "MongoDB", "Python"],
+      "liveUrl": "",
+      "codeUrl": "",
+      "featured": true
+    },
+    {
+      "title": "Sistema de Locadora",
+      "year": null,
+      "summary": "Projeto acadêmico com CRUD, login e atuação em front-end, back-end e integração com banco de dados.",
+      "image": "./assets/img/sistema-locadora.png",
+      "alt": "Claquete translúcida conectada a um banco de dados em fundo escuro",
+      "tags": ["Front-end", "Back-end", "Banco de dados"],
+      "liveUrl": "",
+      "codeUrl": "",
+      "featured": false
+    },
+    {
+      "title": "Base de RH",
+      "year": null,
+      "summary": "Banco de dados para RH com exportação para Excel, validações, gráficos e relacionamento entre tabelas.",
+      "image": "./assets/img/base-rh.png",
+      "alt": "Banco de dados translúcido conectado a quatro tabelas em fundo escuro",
+      "tags": ["Banco de dados", "Excel", "Validações"],
+      "liveUrl": "",
+      "codeUrl": "",
+      "featured": false
+    }
+  ],
+  "about": {
+    "heading": "Sobre",
+    "paragraphs": [
+      "Sou bacharel em Sistemas de Informação e atuo na interseção entre suporte técnico, gestão de ativos, dados e automação.",
+      "Minha trajetória combina atendimento a usuários, troubleshooting, documentação técnica e desenvolvimento de soluções para organizar informações e rotinas de TI."
+    ],
+    "skillGroups": [
+      { "title": "Suporte", "items": ["Service Desk N1", "Active Directory", "Jira Service Management", "Google Workspace", "Microsoft 365", "Gestão de ativos"] },
+      { "title": "Dados", "items": ["SQL", "SQL Server", "Excel/VBA", "Dashboards", "Banco de dados"] },
+      { "title": "Desenvolvimento", "items": ["HTML", "CSS", "JavaScript", "PHP", "Git/GitHub", "Python básico", "MongoDB"] }
+    ]
+  },
+  "experience": [
+    {
+      "role": "Técnico de Suporte Júnior I",
+      "company": "Randstad Brasil · Mercado Livre",
+      "period": "setembro de 2026 — novembro de 2026",
+      "description": "Suporte N1 e Field Service com Jira Service Management, Active Directory, Google Workspace, onboarding, inventário e gestão de ativos.",
+      "url": ""
+    },
+    {
+      "role": "Estagiário de TI",
+      "company": "Fundação Procon-SP",
+      "period": "junho de 2025 — dezembro de 2025",
+      "description": "Suporte N1/N2, infraestrutura, equipamentos, Microsoft 365, bancos de dados, documentação e automação de bases de acompanhamento.",
+      "url": ""
+    },
+    {
+      "role": "Website Editor",
+      "company": "Profissionalizando Vidas",
+      "period": "janeiro de 2020 — dezembro de 2021",
+      "description": "Gestão e atualização do site institucional em atividade voluntária.",
+      "url": ""
+    }
+  ],
+  "testimonials": [],
+  "contact": {
+    "heading": "Vamos conversar.",
+    "text": "Estou aberto a oportunidades em suporte, dados e desenvolvimento backend júnior.",
+    "email": "yuriwoycick@gmail.com"
+  },
+  "footer": {
+    "note": "Feito com HTML, CSS e JavaScript.",
+    "credit": "© {ano} Yuri Woycick"
+  }
+}

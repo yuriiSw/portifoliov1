@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="pt-BR" class="no-js">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+    <meta name="theme-color" content="#000000">
+    <meta name="description" content="">
+    <meta name="robots" content="index, follow">
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="">
+    <meta property="og:description" content="">
+    <meta property="og:url" content="">
+    <meta property="og:image" content="">
+    <meta property="og:locale" content="pt_BR">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="">
+    <meta name="twitter:description" content="">
+    <meta name="twitter:image" content="">
+    <link rel="canonical" href="">
+    <link rel="icon" href="./favicon.svg" type="image/svg+xml">
+    <link rel="stylesheet" href="./assets/css/styles.css">
+    <title>Portfólio</title>
+    <script>document.documentElement.classList.remove('no-js');</script>
+  </head>
+  <body id="top">
+    <a class="skip-link" href="#conteudo">Ir para o conteúdo</a>
+
+    <header class="site-header" data-header>
+      <nav class="nav container" aria-label="Navegação principal">
+        <a class="nav__brand" href="#top" data-brand aria-label="Voltar ao início"></a>
+        <div class="nav__links" data-nav-links></div>
+        <button class="menu-button" type="button" aria-expanded="false" aria-controls="mobile-menu" aria-label="Abrir menu" data-menu-button>
+          <span></span><span></span>
+        </button>
+      </nav>
+    </header>
+
+    <div class="mobile-menu" id="mobile-menu" aria-hidden="true" data-mobile-menu>
+      <div class="mobile-menu__inner container" data-mobile-links></div>
+    </div>
+
+    <div class="load-notice" role="status" hidden data-load-notice></div>
+
+    <main id="conteudo">
+      <section class="hero" aria-labelledby="hero-title" data-hero hidden>
+        <div class="hero__halo" aria-hidden="true" data-hero-halo></div>
+        <div class="hero__inner container">
+          <div class="hero__content" data-hero-content></div>
+          <a class="scroll-cue" href="#tecnologias" aria-label="Ir para tecnologias">
+            <span aria-hidden="true"></span>
+          </a>
+        </div>
+      </section>
+
+      <section class="tech-strip" id="tecnologias" aria-label="Tecnologias" data-tech-section hidden>
+        <div class="tech-strip__track" data-tech-track></div>
+      </section>
+
+      <section class="section projects" id="projetos" aria-labelledby="projects-heading" data-projects-section hidden>
+        <div class="container">
+          <div class="section-heading" data-reveal>
+            <p class="section-kicker">Trabalhos</p>
+            <h2 id="projects-heading">Projetos selecionados</h2>
+          </div>
+          <div class="projects__grid" data-projects-grid></div>
+        </div>
+      </section>
+
+      <section class="section about" id="sobre" aria-labelledby="about-heading" data-about-section hidden>
+        <div class="container about__grid">
+          <figure class="about__media" data-about-media data-reveal></figure>
+          <div class="about__content" data-about-content></div>
+        </div>
+      </section>
+
+      <section class="section experience" id="experiencia" aria-labelledby="experience-heading" data-experience-section hidden>
+        <div class="container">
+          <div class="section-heading" data-reveal>
+            <p class="section-kicker">Trajetória</p>
+            <h2 id="experience-heading">Experiência</h2>
+          </div>
+          <ol class="timeline" data-experience-list></ol>
+        </div>
+      </section>
+
+      <section class="section testimonials" id="depoimentos" aria-labelledby="testimonials-heading" data-testimonials-section hidden>
+        <div class="container">
+          <div class="section-heading" data-reveal>
+            <p class="section-kicker">Recomendações</p>
+            <h2 id="testimonials-heading">Depoimentos</h2>
+          </div>
+          <div class="testimonials__grid" data-testimonials-grid></div>
+        </div>
+      </section>
+
+      <section class="section contact" id="contato" aria-labelledby="contact-heading" data-contact-section hidden>
+        <div class="container" data-contact-content></div>
+      </section>
+    </main>
+
+    <footer class="footer" data-footer hidden>
+      <div class="container footer__inner" data-footer-content></div>
+    </footer>
+
+    <script type="module" src="./assets/js/main.js"></script>
+  </body>
+</html>
