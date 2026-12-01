@@ -28,7 +28,7 @@
     <header class="site-header" data-header>
       <nav class="nav container" aria-label="Navegação principal">
         <a class="nav__brand" href="#top" data-brand aria-label="Voltar ao início"></a>
-        <div class="nav__links" data-nav-links></div>
+        <ul class="nav__links" data-nav-links></ul>
         <button class="menu-button" type="button" aria-expanded="false" aria-controls="mobile-menu" aria-label="Abrir menu" data-menu-button>
           <span></span><span></span>
         </button>
@@ -36,7 +36,10 @@
     </header>
 
     <div class="mobile-menu" id="mobile-menu" aria-hidden="true" data-mobile-menu>
-      <div class="mobile-menu__inner container" data-mobile-links></div>
+      <div class="mobile-menu__panel container">
+        <ul class="mobile-menu__list" data-mobile-links></ul>
+        <div class="mobile-menu__footer" data-mobile-footer></div>
+      </div>
     </div>
 
     <div class="load-notice" role="status" hidden data-load-notice></div>

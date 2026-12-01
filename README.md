@@ -6,7 +6,7 @@ Site estático, responsivo e orientado a dados. O conteúdo profissional fica ce
 
 - Edite textos, links, competências, experiências e projetos em `data/content.json`.
 - Para adicionar um projeto, inclua um novo objeto em `projects` e salve a imagem em `assets/img/`.
-- Troque `assets/img/perfil-abstrato.png` por uma foto autorizada mantendo o mesmo caminho, ou atualize `person.avatar`.
+- A galeria da seção "Sobre" vem de `person.gallery` no JSON (array de `{ src, alt }`). As fotos ficam em `assets/img/galeria-*.webp`, em 4:5 (1200×1500, WebP q86). Para acrescentar uma, salve o arquivo e adicione um objeto ao array — o carrossel se ajusta sozinho.
 - O campo `person.resumeUrl` permanece vazio até a definição do PDF oficial. Ao publicar um currículo, coloque o PDF em `assets/` e informe o caminho relativo no JSON.
 - Atualize `meta.url`, `robots.txt` e `sitemap.xml` caso o nome do repositório seja diferente de `portfolio-ultra-dark`.
 

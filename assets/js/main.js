@@ -5,20 +5,51 @@ function setupMenu() {
   const menu = document.querySelector('[data-mobile-menu]');
   if (!button || !menu) return;
 
-  const setOpen = (open) => {
+  const focusables = () => [...menu.querySelectorAll('a[href], button:not([disabled])')];
+
+  const setOpen = (open, restoreFocus = true) => {
     button.setAttribute('aria-expanded', String(open));
     button.setAttribute('aria-label', open ? 'Fechar menu' : 'Abrir menu');
     menu.setAttribute('aria-hidden', String(!open));
     menu.classList.toggle('is-open', open);
     document.body.classList.toggle('menu-open', open);
+
+    if (open) {
+      requestAnimationFrame(() => focusables()[0]?.focus());
+    } else if (restoreFocus && menu.contains(document.activeElement)) {
+      button.focus();
+    }
   };
 
   button.addEventListener('click', () => setOpen(button.getAttribute('aria-expanded') !== 'true'));
+
   menu.addEventListener('click', (event) => {
-    if (event.target.closest('a')) setOpen(false);
+    if (event.target.closest('a')) setOpen(false, false);
   });
-  window.addEventListener('keydown', (event) => {
-    if (event.key === 'Escape') setOpen(false);
+
+  document.addEventListener('keydown', (event) => {
+    if (button.getAttribute('aria-expanded') !== 'true') return;
+
+    if (event.key === 'Escape') {
+      setOpen(false);
+      return;
+    }
+
+    if (event.key !== 'Tab') return;
+
+    const items = focusables();
+    if (!items.length) return;
+
+    const first = items[0];
+    const last = items[items.length - 1];
+
+    if (event.shiftKey && document.activeElement === first) {
+      event.preventDefault();
+      last.focus();
+    } else if (!event.shiftKey && document.activeElement === last) {
+      event.preventDefault();
+      first.focus();
+    }
   });
 }
 
@@ -96,17 +127,152 @@ function setupImageFallbacks() {
   });
 }
 
+function mountScrollProgress() {
+  const bar = document.createElement('div');
+  bar.className = 'scroll-progress';
+  bar.setAttribute('aria-hidden', 'true');
+  document.body.prepend(bar);
+}
+
+function setupScrollState() {
+  const root = document.documentElement;
+  const sync = () => root.classList.toggle('is-scrolled', window.scrollY > 24);
+  sync();
+  window.addEventListener('scroll', sync, { passive: true });
+}
+
+function setupSpotlight() {
+  if (!window.matchMedia('(pointer: fine)').matches) return;
+  if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+
+  document.querySelectorAll('.project-card').forEach((card) => {
+    card.addEventListener('pointermove', (event) => {
+      const rect = card.getBoundingClientRect();
+      card.style.setProperty('--mx', `${((event.clientX - rect.left) / rect.width) * 100}%`);
+      card.style.setProperty('--my', `${((event.clientY - rect.top) / rect.height) * 100}%`);
+    }, { passive: true });
+
+    card.addEventListener('pointerleave', () => {
+      card.style.removeProperty('--mx');
+      card.style.removeProperty('--my');
+    });
+  });
+}
+
+function setupGallery() {
+  const gallery = document.querySelector('[data-gallery]');
+  if (!gallery) return;
+
+  const slides = [...gallery.querySelectorAll('.gallery__slide')];
+  if (slides.length < 2) return;
+
+  const dots = [...gallery.querySelectorAll('[data-gallery-dot]')];
+  const prev = gallery.querySelector('[data-gallery-prev]');
+  const next = gallery.querySelector('[data-gallery-next]');
+  const counter = gallery.querySelector('[data-gallery-count]');
+  const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  let index = 0;
+  let timer = 0;
+  const pad = (value) => String(value).padStart(2, '0');
+
+  const show = (value) => {
+    index = (value + slides.length) % slides.length;
+
+    slides.forEach((slide, i) => slide.classList.toggle('is-active', i === index));
+
+    dots.forEach((dot, i) => {
+      const active = i === index;
+      dot.classList.toggle('is-active', active);
+      if (active) dot.setAttribute('aria-current', 'true');
+      else dot.removeAttribute('aria-current');
+    });
+
+    if (counter) counter.textContent = `${pad(index + 1)} / ${pad(slides.length)}`;
+  };
+
+  const stop = () => {
+    window.clearInterval(timer);
+    timer = 0;
+  };
+
+  const start = () => {
+    if (reduced || timer || document.hidden) return;
+    timer = window.setInterval(() => show(index + 1), 6000);
+  };
+
+  const step = (delta) => {
+    show(index + delta);
+    stop();
+    start();
+  };
+
+  prev?.addEventListener('click', () => step(-1));
+  next?.addEventListener('click', () => step(1));
+  dots.forEach((dot, i) => dot.addEventListener('click', () => { show(i); stop(); start(); }));
+
+  gallery.addEventListener('pointerenter', stop);
+  gallery.addEventListener('pointerleave', start);
+  gallery.addEventListener('focusin', stop);
+  gallery.addEventListener('focusout', (event) => {
+    if (!gallery.contains(event.relatedTarget)) start();
+  });
+
+  let startX = null;
+  gallery.addEventListener('pointerdown', (event) => { startX = event.clientX; });
+  gallery.addEventListener('pointerup', (event) => {
+    if (startX === null) return;
+    const delta = event.clientX - startX;
+    startX = null;
+    if (Math.abs(delta) < 40) return;
+    step(delta < 0 ? 1 : -1);
+  });
+
+  gallery.addEventListener('keydown', (event) => {
+    if (event.key === 'ArrowLeft') {
+      event.preventDefault();
+      step(-1);
+    }
+    if (event.key === 'ArrowRight') {
+      event.preventDefault();
+      step(1);
+    }
+  });
+
+  document.addEventListener('visibilitychange', () => {
+    if (document.hidden) stop();
+    else start();
+  });
+
+  start();
+}
+
+function safe(fn) {
+  try {
+    fn();
+  } catch (error) {
+    console.error('Falha ao iniciar um módulo da página:', error);
+  }
+}
+
 async function init() {
   const content = await loadContent();
   if (!content) return;
 
   renderPortfolio(content);
   document.documentElement.classList.add('js-ready');
-  setupMenu();
-  setupReveal();
-  setupHeroParallax();
-  setupActiveNavigation();
-  setupImageFallbacks();
+
+  [
+    mountScrollProgress,
+    setupMenu,
+    setupReveal,
+    setupHeroParallax,
+    setupActiveNavigation,
+    setupImageFallbacks,
+    setupScrollState,
+    setupSpotlight,
+    setupGallery
+  ].forEach(safe);
 }
 
 init();

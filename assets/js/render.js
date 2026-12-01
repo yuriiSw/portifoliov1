@@ -3,6 +3,7 @@ const SELECTORS = {
   brand: '[data-brand]',
   desktopLinks: '[data-nav-links]',
   mobileLinks: '[data-mobile-links]',
+  mobileFooter: '[data-mobile-footer]',
   hero: '[data-hero]',
   heroContent: '[data-hero-content]',
   techSection: '[data-tech-section]',
@@ -26,13 +27,15 @@ const NAV_ITEMS = [
   { label: 'Projetos', url: '#projetos' },
   { label: 'Sobre', url: '#sobre' },
   { label: 'Experiência', url: '#experiencia' },
-  { label: 'Contato', url: '#contato' }
+  { label: 'Contato', url: '#contato', cta: true }
 ];
 
 const ICONS = {
   github: '<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2a10 10 0 0 0-3.16 19.49c.5.09.68-.22.68-.48v-1.87c-2.78.6-3.37-1.18-3.37-1.18-.45-1.16-1.11-1.47-1.11-1.47-.91-.62.07-.61.07-.61 1 .07 1.53 1.03 1.53 1.03.9 1.53 2.35 1.09 2.92.83.09-.65.35-1.09.64-1.34-2.22-.25-4.55-1.11-4.55-4.94 0-1.09.39-1.98 1.03-2.68-.1-.25-.45-1.27.1-2.64 0 0 .84-.27 2.75 1.02A9.56 9.56 0 0 1 12 6.82c.85 0 1.7.12 2.5.34 1.9-1.29 2.74-1.02 2.74-1.02.55 1.37.2 2.39.1 2.64.64.7 1.03 1.59 1.03 2.68 0 3.84-2.34 4.68-4.57 4.93.36.31.68.92.68 1.85v2.77c0 .27.18.58.69.48A10 10 0 0 0 12 2Z"/></svg>',
   linkedin: '<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M6.5 8.25H3.25V21H6.5V8.25ZM4.88 3A1.88 1.88 0 1 0 4.9 6.75 1.88 1.88 0 0 0 4.88 3ZM21 13.69c0-3.84-2.05-5.63-4.78-5.63-2.2 0-3.19 1.21-3.74 2.06V8.25H9.23V21h3.25v-6.32c0-1.67.32-3.29 2.39-3.29 2.04 0 2.06 1.91 2.06 3.4V21H21v-7.31Z"/></svg>',
   mail: '<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M3.5 5.5h17v13h-17zM4 6l8 7 8-7"/></svg>',
+  chevronLeft: '<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M15 5 8 12l7 7"/></svg>',
+  chevronRight: '<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="m9 5 7 7-7 7"/></svg>',
   arrow: '<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M7 17 17 7M8 7h9v9"/></svg>'
 };
 
@@ -47,7 +50,7 @@ function element(tag, options = {}) {
   if (options.text !== undefined) node.textContent = options.text;
 
   Object.entries(options.attributes ?? {}).forEach(([name, value]) => {
-    if (value !== undefined && value !== null && value !== '') {
+    if (value !== undefined && value !== null) {
       node.setAttribute(name, String(value));
     }
   });
@@ -138,28 +141,88 @@ function renderMeta({ meta, person }) {
   document.head.append(script);
 }
 
-function createNavLink(item, extraClass = '') {
+function createNavItem(item, extraClass = '') {
+  const classes = ['nav__link', item.cta ? 'nav__cta' : '', extraClass].filter(Boolean).join(' ');
   const link = element('a', {
-    className: `nav__link ${extraClass}`.trim(),
+    className: classes,
     text: item.label,
     attributes: { href: item.url, 'data-nav-link': item.url.startsWith('#') ? item.url.slice(1) : undefined }
   });
-  return configureLink(link, item.url);
+  const wrapper = element('li', { className: 'nav__item' });
+  wrapper.append(configureLink(link, item.url));
+  return wrapper;
+}
+
+function renderMobileFooter(person) {
+  const footer = query(SELECTORS.mobileFooter);
+  if (!footer) return;
+
+  const nodes = [];
+
+  if (person.email) {
+    nodes.push(configureLink(
+      element('a', { className: 'mobile-menu__mail', text: person.email }),
+      `mailto:${person.email}`
+    ));
+  }
+
+  const socials = element('div', { className: 'mobile-menu__socials' });
+  person.socials
+    .filter((item) => item.icon !== 'mail' && isExternalUrl(item.url))
+    .forEach((item) => {
+      socials.append(configureLink(
+        element('a', { className: 'mobile-menu__social', text: item.label }),
+        item.url
+      ));
+    });
+
+  if (socials.childElementCount) nodes.push(socials);
+
+  footer.replaceChildren(...nodes);
+}
+
+function initials(name) {
+  return name
+    .split(/\s+/)
+    .filter(Boolean)
+    .slice(0, 2)
+    .map((part) => part[0])
+    .join('')
+    .toUpperCase();
 }
 
 function renderNavigation({ person }) {
   const brand = query(SELECTORS.brand);
-  const name = document.createTextNode(`${person.name} `);
-  const role = element('span', { text: `— ${person.role}` });
-  brand.replaceChildren(name, role);
+  const mark = element('span', {
+    className: 'nav__mark',
+    text: initials(person.name),
+    attributes: { 'aria-hidden': 'true' }
+  });
+  const name = element('span', { className: 'nav__name', text: person.name });
+  const role = element('span', { className: 'nav__role', text: person.role });
+  brand.replaceChildren(mark, name, role);
 
   const items = [...NAV_ITEMS];
   if (person.resumeUrl) items.push({ label: 'Currículo', url: person.resumeUrl, resume: true });
 
   const desktop = query(SELECTORS.desktopLinks);
   const mobile = query(SELECTORS.mobileLinks);
-  desktop.replaceChildren(...items.map((item) => createNavLink(item, item.resume ? 'nav__resume' : '')));
-  mobile.replaceChildren(...items.map((item) => createNavLink(item, item.resume ? 'nav__resume' : '')));
+  desktop.replaceChildren(...items.map((item) => createNavItem(item, item.resume ? 'nav__resume' : '')));
+  mobile.replaceChildren(...items.map((item) => createNavItem(item, item.resume ? 'nav__resume' : '')));
+
+  const github = person.socials.find((item) => item.icon === 'github' && isExternalUrl(item.url));
+  if (github) {
+    const link = element('a', {
+      className: 'nav__icon',
+      attributes: { 'aria-label': 'GitHub (abre em nova aba)', title: 'GitHub' }
+    });
+    link.append(icon('github'));
+    const iconItem = element('li', { className: 'nav__item' });
+    iconItem.append(configureLink(link, github.url));
+    desktop.append(iconItem);
+  }
+
+  renderMobileFooter(person);
 }
 
 function createButton(data, modifier) {
@@ -265,19 +328,82 @@ function renderProjects(projects) {
   section.hidden = false;
 }
 
+function renderGallery(items, media) {
+  const total = items.length;
+  const gallery = element('div', { className: 'gallery', attributes: { 'data-gallery': '' } });
+  const track = element('div', { className: 'gallery__track' });
+
+  items.forEach((item, index) => {
+    const slide = element('div', {
+      className: `gallery__slide${index === 0 ? ' is-active' : ''}`
+    });
+    slide.append(element('img', {
+      attributes: {
+        src: item.src,
+        alt: item.alt,
+        width: '1200',
+        height: '1500',
+        loading: index === 0 ? 'eager' : 'lazy',
+        decoding: 'async'
+      }
+    }));
+    track.append(slide);
+  });
+
+  const prev = element('button', {
+    className: 'gallery__btn gallery__btn--prev',
+    attributes: { type: 'button', 'aria-label': 'Foto anterior', 'data-gallery-prev': '' }
+  });
+  prev.append(icon('chevronLeft'));
+
+  const next = element('button', {
+    className: 'gallery__btn gallery__btn--next',
+    attributes: { type: 'button', 'aria-label': 'Próxima foto', 'data-gallery-next': '' }
+  });
+  next.append(icon('chevronRight'));
+
+  const dots = element('div', {
+    className: 'gallery__dots',
+    attributes: { role: 'group', 'aria-label': 'Escolher foto' }
+  });
+
+  items.forEach((item, index) => {
+    dots.append(element('button', {
+      className: `gallery__dot${index === 0 ? ' is-active' : ''}`,
+      attributes: {
+        type: 'button',
+        'aria-label': `Foto ${index + 1} de ${total}`,
+        'aria-current': index === 0 ? 'true' : undefined,
+        'data-gallery-dot': String(index)
+      }
+    }));
+  });
+
+  const count = element('p', {
+    className: 'gallery__count',
+    text: `01 / ${String(total).padStart(2, '0')}`,
+    attributes: { 'data-gallery-count': '', 'aria-live': 'polite' }
+  });
+
+  gallery.append(track, prev, next, dots, count);
+  media.replaceChildren(gallery);
+}
+
 function renderAbout(about, person) {
   if (!about?.paragraphs?.length && !about?.skillGroups?.length) return;
   const section = query(SELECTORS.aboutSection);
   const media = query(SELECTORS.aboutMedia);
   const content = query(SELECTORS.aboutContent);
 
-  if (person.avatar) {
+  if (person.gallery?.length) {
+    renderGallery(person.gallery, media);
+  } else if (person.avatar) {
     media.replaceChildren(element('img', {
       attributes: {
         src: person.avatar,
-        alt: 'Retrato abstrato em silhueta',
-        width: '1122',
-        height: '1402',
+        alt: `Retrato de ${person.name}`,
+        width: '1000',
+        height: '1250',
         loading: 'lazy',
         decoding: 'async'
       }
