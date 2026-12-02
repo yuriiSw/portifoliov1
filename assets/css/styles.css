@@ -1635,6 +1635,17 @@ body.menu-open {
   filter: blur(0);
 }
 
+/* No mobile, o bloco de números fica sempre visível:
+   ele pode entrar na tela durante o scroll e não deve depender do reveal. */
+@media (max-width: 1000px) {
+  .js-ready .hero__stats {
+    opacity: 1;
+    transform: none;
+    filter: none;
+    transition: none;
+  }
+}
+
 /* A cascata de entrada do hero é definida por --reveal-delay no render.js,
    para não depender da posição do elemento no DOM. */
 
@@ -1921,9 +1932,11 @@ html.is-scrolled .site-header {
   to { object-position: 50% 92%; }
 }
 
-/* 14.7 Hero recua enquanto a página sobe */
+/* 14.7 Hero recua enquanto a página sobe
+   Só em telas grandes: no mobile o bloco de números fica abaixo da dobra
+   e desaparecia antes de o usuário conseguir lê-lo. */
 @supports (animation-timeline: scroll()) {
-  @media (prefers-reduced-motion: no-preference) {
+  @media (prefers-reduced-motion: no-preference) and (min-width: 1001px) {
     .hero__content {
       animation-name: hero-exit;
       animation-duration: 1s;
