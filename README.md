@@ -10,7 +10,7 @@ Site estático, responsivo e orientado a dados. O conteúdo profissional fica ce
 
 GitHub Pages com **Deploy from a branch → `main` / (root)**.
 
-O `canonical`, o `og:url`, o `sitemap.xml` e o `robots.txt` apontam todos para essa URL. O repositório `yuriiSw/portifolio` foi excluído; o `portifoliov1` passou a ser o principal.
+O `canonical`, o `og:url`, o `sitemap.xml` e o `robots.txt` apontam todos para essa URL. O `portifoliov1` é o repositório principal do projeto.
 
 Para publicar:
 
