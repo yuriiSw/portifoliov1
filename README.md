@@ -4,23 +4,23 @@ Site estático, responsivo e orientado a dados. O conteúdo profissional fica ce
 
 ## Publicação
 
-O projeto é publicado em dois repositórios, com o mesmo código:
-
 | Repositório | URL | Papel |
 | --- | --- | --- |
-| `yuriiSw/portifolio` | https://yuriisw.github.io/portifolio/ | **site principal** — é para cá que os links e metadados apontam |
-| `yuriiSw/portifoliov1` | https://yuriisw.github.io/portifoliov1/ | cópia da v1, mantida como arquivo |
+| `yuriiSw/portifoliov1` | https://yuriisw.github.io/portifoliov1/ | **site em produção** — é para cá que os links e metadados apontam |
 
-Os dois usam GitHub Pages com **Deploy from a branch → `main` / (root)**.
+GitHub Pages com **Deploy from a branch → `main` / (root)**.
 
-O `canonical`, o `og:url` e o `sitemap.xml` apontam para o site principal de propósito: se a cópia v1 for indexada, o crédito de busca continua com o `portifolio` e as duas versões não competem como conteúdo duplicado. Ao publicar uma v3 em outro repositório, mantenha essa regra ou atualize os três lugares de uma vez.
+O `canonical`, o `og:url`, o `sitemap.xml` e o `robots.txt` apontam todos para essa URL. O repositório `yuriiSw/portifolio` foi excluído; o `portifoliov1` passou a ser o principal.
 
-Para enviar as alterações aos dois repositórios:
+Para publicar:
 
 ```powershell
-git push origin main   # portifolio
-git push v1 main       # portifoliov1
+git push origin main
 ```
+
+### Se renomear o repositório
+
+A URL do Pages acompanha o nome (`/portifoliov1/` → `/novonome/`). Nesse caso atualize a URL em cinco lugares: `index.html` (canonical, `og:url`, `og:image`, `twitter:image`), `data/content.json` (`meta.url`), `sitemap.xml`, `robots.txt` e `404.html`.
 
 ## Como editar o site
 
@@ -29,7 +29,7 @@ git push v1 main       # portifoliov1
 - A galeria da seção "Sobre" vem de `person.gallery` no JSON (array de `{ src, alt }`). As fotos ficam em `assets/img/galeria-*.webp`, em 4:5 (1200×1500, WebP q86). Para acrescentar uma, salve o arquivo e adicione um objeto ao array — o carrossel se ajusta sozinho.
 - O campo `person.resumeUrl` permanece vazio até a definição do PDF oficial. Ao publicar um currículo, coloque o PDF em `assets/` e informe o caminho relativo no JSON — o botão "Currículo" aparece sozinho na navbar.
 - Os metadados sociais (`og:*`, `twitter:*`) e o `<title>` também ficam fixos em `index.html`, porque redes sociais não executam JavaScript. Ao mudar nome, cargo ou imagem de compartilhamento, atualize **os dois lugares**: `index.html` e `data/content.json`.
-- `robots.txt`, `sitemap.xml` e os metadados de `index.html` apontam para `https://yuriisw.github.io/portifolio/`. Se o repositório principal mudar de nome, atualize os três.
+- `robots.txt`, `sitemap.xml` e os metadados de `index.html` apontam para `https://yuriisw.github.io/portifoliov1/`.
 
 ### Campos do JSON que alimentam a página
 
@@ -60,7 +60,7 @@ O site tem folha de estilo de impressão: **Ctrl+P → Salvar como PDF** gera um
 O carregamento do JSON exige um servidor HTTP local:
 
 ```powershell
-python -m http.server 8000 --directory portifolio
+python -m http.server 8000 --directory portifoliov1
 ```
 
 Abra `http://localhost:8000`. Ao abrir `index.html` diretamente, o navegador bloqueia `fetch()` em `file://`; nesse caso o site mostra um bloco de conteúdo essencial em vez de uma página vazia.
