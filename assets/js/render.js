@@ -36,7 +36,11 @@ const ICONS = {
   mail: '<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M3.5 5.5h17v13h-17zM4 6l8 7 8-7"/></svg>',
   chevronLeft: '<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M15 5 8 12l7 7"/></svg>',
   chevronRight: '<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="m9 5 7 7-7 7"/></svg>',
-  arrow: '<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M7 17 17 7M8 7h9v9"/></svg>'
+  arrow: '<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M7 17 17 7M8 7h9v9"/></svg>',
+  devices: '<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="4.5" width="17" height="11" rx="1.5" fill="none" stroke="currentColor" stroke-width="1.7"/><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="1.7" d="M9 19h6M12 15.5V19"/></svg>',
+  table: '<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="4.5" width="17" height="15" rx="1.5" fill="none" stroke="currentColor" stroke-width="1.7"/><path fill="none" stroke="currentColor" stroke-width="1.7" d="M3.5 9.5h17M3.5 14.5h17M9.5 4.5v15M15 4.5v15"/></svg>',
+  server: '<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="4" width="17" height="6.5" rx="1.5" fill="none" stroke="currentColor" stroke-width="1.7"/><rect x="3.5" y="13.5" width="17" height="6.5" rx="1.5" fill="none" stroke="currentColor" stroke-width="1.7"/><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="1.7" d="M7 7.25h.01M7 16.75h.01M10.5 7.25h6.5M10.5 16.75h6.5"/></svg>',
+  headset: '<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="1.7" d="M4 13a8 8 0 0 1 16 0"/><rect x="3" y="13" width="3.5" height="6" rx="1.5" fill="none" stroke="currentColor" stroke-width="1.7"/><rect x="17.5" y="13" width="3.5" height="6" rx="1.5" fill="none" stroke="currentColor" stroke-width="1.7"/><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="1.7" d="M19.25 19a3.25 3.25 0 0 1-3.25 3.25h-2.25"/></svg>'
 };
 
 function query(selector) {
@@ -273,8 +277,20 @@ function renderHero(hero, person) {
   const stats = element('dl', { className: 'hero__stats', attributes: { 'data-reveal': '' } });
   (hero.highlights ?? []).forEach((item) => {
     const group = element('div', { className: 'hero__stat' });
+    const value = element('dt', { className: 'hero__stat-value' });
+
+    if (item.icon && ICONS[item.icon]) {
+      const badge = element('span', {
+        className: 'hero__stat-icon',
+        attributes: { 'aria-hidden': 'true' }
+      });
+      badge.append(icon(item.icon));
+      value.append(badge);
+    }
+
+    value.append(document.createTextNode(item.value));
     group.append(
-      element('dt', { className: 'hero__stat-value', text: item.value }),
+      value,
       element('dd', { className: 'hero__stat-label', text: item.label })
     );
     stats.append(group);
@@ -571,10 +587,8 @@ function renderFooter(footer) {
   const content = query(SELECTORS.footerContent);
   const year = String(new Date().getFullYear());
   const meta = element('div', { className: 'footer__meta' });
-  meta.append(
-    element('span', { text: footer.note }),
-    element('span', { text: footer.credit.replaceAll('{ano}', year) })
-  );
+  if (footer.note) meta.append(element('span', { text: footer.note }));
+  meta.append(element('span', { text: footer.credit.replaceAll('{ano}', year) }));
   const top = element('a', { className: 'footer__top', text: 'Voltar ao topo ↑', attributes: { href: '#top' } });
   content.replaceChildren(meta, top);
   section.hidden = false;

@@ -21,8 +21,8 @@
     "name": "Yuri Woycick",
     "role": "Analista de Suporte Júnior",
     "tagline": "Comecei desmontando aparelhos. Hoje desmonto problemas.",
-    "location": "São Bernardo do Campo, SP",
-    "availability": "Disponível para oportunidades",
+    "location": "ABC Paulista e São Paulo capital",
+    "availability": "Disponível",
     "email": "yuriwoycick@gmail.com",
     "avatar": "",
     "gallery": [
@@ -40,15 +40,16 @@
     ]
   },
   "hero": {
-    "eyebrow": "SUPORTE N1 • INFRAESTRUTURA • DADOS",
-    "headline": "Suporte que resolve.\nDados que organizam.",
-    "subheadline": "Bacharel em Sistemas de Informação. Atuo em suporte N1 e Field Service — de pessoas a equipamentos, e da planilha à automação.",
-    "primaryCta": { "label": "Ver projetos", "url": "#projetos" },
-    "secondaryCta": { "label": "Conhecer trajetória", "url": "#experiencia" },
+    "eyebrow": "SUPORTE DE TI • INFRAESTRUTURA • DADOS",
+    "headline": "Suporte que resolve.\nDados que fazem sentido.",
+    "subheadline": "Bacharel em Sistemas de Informação. Atuo com suporte N1 e Field Service e transformo planilhas em processos automatizados.",
+    "primaryCta": { "label": "Ver meus projetos", "url": "#projetos" },
+    "secondaryCta": { "label": "Ver minha trajetória", "url": "#experiencia" },
     "highlights": [
-      { "value": "500+", "label": "kits de TI renovados no Procon-SP" },
-      { "value": "50 mil+", "label": "registros automatizados em planilha" },
-      { "value": "N1 · N2", "label": "suporte presencial e remoto" }
+      { "value": "500+", "label": "kits de TI renovados no Procon-SP", "icon": "devices" },
+      { "value": "50 mil+", "label": "registros organizados com automação", "icon": "table" },
+      { "value": "2.000+", "label": "ativos de TI gerenciados", "icon": "server" },
+      { "value": "N1 · N2", "label": "atendimento presencial e remoto", "icon": "headset" }
     ]
   },
   "techMarquee": [
@@ -143,8 +144,10 @@
           "Troubleshooting",
           "Field Service",
           "Onboarding",
+          "ITSM e SLA",
           "Jira Service Management",
           "Active Directory",
+          "Google Workspace",
           "Microsoft 365",
           "AnyDesk e TeamViewer"
         ]
@@ -156,7 +159,9 @@
           "Redes e Wi-Fi",
           "Switches e patch panels",
           "Cabeamento estruturado",
+          "Hardware",
           "Impressoras",
+          "UCS",
           "Gestão de ativos e inventário",
           "MDM"
         ]
@@ -164,6 +169,7 @@
       {
         "title": "Dados",
         "items": [
+          "Análise de dados",
           "SQL",
           "SQL Server",
           "Excel avançado",
@@ -180,6 +186,35 @@
       {
         "title": "Fundamentos",
         "items": ["LGPD", "Segurança da informação", "CCNA", "HCIA-5G"]
+      },
+      {
+        "title": "Formação",
+        "items": [
+          "Sistemas de Informação — FMU",
+          "Bacharelado · 2022–2025",
+          "CR 8,90",
+          "Melhor aluno do 1º semestre de 2024",
+          "Representante de turma"
+        ]
+      },
+      {
+        "title": "Idiomas",
+        "items": ["Português — fluente/nativo", "Inglês — intermediário (B1)"]
+      },
+      {
+        "title": "Certificações",
+        "items": [
+          "CCNA: Introduction to Networks — Cisco",
+          "IT Essentials — Cisco",
+          "Cybersecurity Essentials — Cisco",
+          "Cybersecurity Fundamentals — IBM",
+          "HCIA-5G — Huawei",
+          "Big Data & Analytics — FIAP",
+          "Linguagem de Programação Python — Fundação Bradesco",
+          "Administrando Banco de Dados — Fundação Bradesco",
+          "Privacidade e Proteção de Dados — SENAI",
+          "Soluções de IA no GitHub — Fundação Bradesco"
+        ]
       }
     ]
   },
@@ -188,14 +223,14 @@
       "role": "Técnico de Suporte Júnior I",
       "company": "Randstad Brasil · Mercado Livre",
       "period": "setembro de 2026 — novembro de 2026",
-      "description": "Suporte N1 e Field Service no time de Internal Systems Shipping (SSP52). Atendi notebooks, coletores TC22, leitores 2D, RFID e impressoras Zebra, com Jira Service Management, Active Directory, Google Workspace, UCS e MDM. Também criei automações para a gestão dos ativos de TI.",
+      "description": "Suporte N1 e Field Service no time de Internal Systems Shipping (SSP52). Atendi notebooks, coletores TC22, leitores 2D, RFID e impressoras Zebra, com Jira Service Management, Active Directory, Google Workspace, UCS e MDM. Também cuidei do onboarding e do inventário de ativos de TI e criei automações para a gestão desses ativos.",
       "url": ""
     },
     {
       "role": "Estagiário de TI",
       "company": "Fundação Procon-SP",
       "period": "junho de 2025 — dezembro de 2025",
-      "description": "Suporte N1/N2 presencial: instalação de aplicações, troubleshooting de redes, Wi-Fi e impressoras, manutenção de hardware e configuração no domínio. Participei da renovação de cerca de 500 kits de equipamentos e da automação de uma base com mais de 50 mil registros do programa Não Se Cale.",
+      "description": "Suporte N1/N2 presencial: instalação de aplicações, troubleshooting de redes, Wi-Fi e impressoras, manutenção de hardware e configuração no domínio. Também atuei com suporte remoto (AnyDesk, TeamViewer e Assistência Rápida), documentação técnica e orientação de usuários. Participei da renovação de cerca de 500 kits de equipamentos e da automação de uma base com mais de 50 mil registros do programa Não Se Cale.",
       "url": ""
     },
     {
@@ -209,11 +244,11 @@
   "testimonials": [],
   "contact": {
     "heading": "Vamos conversar.",
-    "text": "Estou aberto a posições de Analista de Suporte Júnior, Service Desk N1 e Técnico de Suporte. Também tenho interesse em oportunidades de Analista de Dados Júnior e Desenvolvedor Backend Júnior.",
+    "text": "Estou aberto a posições de Analista de Suporte Júnior, Técnico de Suporte, Service Desk N1, Field Service e Analista de Infraestrutura Júnior. Também tenho interesse em oportunidades de Analista de Dados Júnior e Desenvolvedor Backend Júnior. Disponibilidade para trabalho presencial, híbrido ou remoto no ABC Paulista e em São Paulo capital.",
     "email": "yuriwoycick@gmail.com"
   },
   "footer": {
-    "note": "Feito com HTML, CSS e JavaScript.",
+    "note": "",
     "credit": "© {ano} Yuri Woycick"
   }
 }
