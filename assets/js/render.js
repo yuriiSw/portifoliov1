@@ -210,6 +210,12 @@ function renderNavigation({ person }) {
   desktop.replaceChildren(...items.map((item) => createNavItem(item, item.resume ? 'nav__resume' : '')));
   mobile.replaceChildren(...items.map((item) => createNavItem(item, item.resume ? 'nav__resume' : '')));
 
+  // Cápsula deslizante da navegação (o destaque deixou de ser uma linha).
+  desktop.prepend(element('li', {
+    className: 'nav__indicator',
+    attributes: { 'aria-hidden': 'true', 'data-nav-indicator': '' }
+  }));
+
   const github = person.socials.find((item) => item.icon === 'github' && isExternalUrl(item.url));
   if (github) {
     const link = element('a', {
@@ -229,9 +235,24 @@ function createButton(data, modifier) {
   return configureLink(element('a', { className: `button ${modifier}`, text: data.label }), data.url);
 }
 
-function renderHero(hero) {
+function renderHero(hero, person) {
   const section = query(SELECTORS.hero);
   const content = query(SELECTORS.heroContent);
+
+  const status = element('p', { className: 'hero__status', attributes: { 'data-reveal': '' } });
+  if (person?.availability) {
+    status.append(
+      element('span', { className: 'hero__status-dot', attributes: { 'aria-hidden': 'true' } }),
+      element('span', { text: person.availability })
+    );
+    if (person.location) {
+      status.append(
+        element('span', { className: 'hero__status-sep', text: '·', attributes: { 'aria-hidden': 'true' } }),
+        element('span', { className: 'hero__status-place', text: person.location })
+      );
+    }
+  }
+
   const eyebrow = element('p', { className: 'hero__eyebrow', text: hero.eyebrow, attributes: { 'data-reveal': '' } });
   const heading = element('h1', { attributes: { id: 'hero-title', 'data-reveal': '' } });
 
@@ -249,7 +270,25 @@ function renderHero(hero) {
   actions.append(createButton(hero.primaryCta, 'button--primary'));
   actions.append(createButton(hero.secondaryCta, 'button--ghost'));
 
-  content.replaceChildren(eyebrow, heading, subheadline, actions);
+  const stats = element('dl', { className: 'hero__stats', attributes: { 'data-reveal': '' } });
+  (hero.highlights ?? []).forEach((item) => {
+    const group = element('div', { className: 'hero__stat' });
+    group.append(
+      element('dt', { className: 'hero__stat-value', text: item.value }),
+      element('dd', { className: 'hero__stat-label', text: item.label })
+    );
+    stats.append(group);
+  });
+
+  const nodes = [];
+  if (person?.availability) nodes.push(status);
+  nodes.push(eyebrow, heading, subheadline, actions);
+  if (stats.childElementCount) nodes.push(stats);
+
+  // Cascata de entrada por elemento, em vez de depender da posição no DOM.
+  nodes.forEach((node, index) => node.style.setProperty('--reveal-delay', `${80 + index * 110}ms`));
+
+  content.replaceChildren(...nodes);
   section.hidden = false;
 }
 
@@ -267,13 +306,40 @@ function renderTech(items) {
 }
 
 function createProjectLink(label, url, stretched = false) {
+  const attributes = {};
+  if (isExternalUrl(url)) attributes['aria-label'] = `${label} (abre em nova aba)`;
+
   const link = element('a', {
     className: `project-card__link${stretched ? ' project-card__stretched-link' : ''}`,
     text: label,
-    attributes: { 'aria-label': `${label} (abre em nova aba)` }
+    attributes
   });
   link.append(document.createTextNode(' ↗'));
   return configureLink(link, url);
+}
+
+function projectImageAttributes(project) {
+  // Dimensões vêm do JSON: proporções diferentes não geram salto de layout.
+  const width = project.imageWidth ?? 1586;
+  const height = project.imageHeight ?? 992;
+
+  const attributes = {
+    src: project.image,
+    alt: project.alt,
+    width: String(width),
+    height: String(height),
+    loading: 'lazy',
+    decoding: 'async',
+    sizes: project.featured
+      ? '(max-width: 760px) 92vw, (max-width: 1240px) 86vw, 1080px'
+      : '(max-width: 760px) 92vw, (max-width: 1240px) 44vw, 520px'
+  };
+
+  if (project.imageSmall) {
+    attributes.srcset = `${project.imageSmall} 800w, ${project.image} ${width}w`;
+  }
+
+  return attributes;
 }
 
 function createProjectCard(project, index) {
@@ -284,20 +350,12 @@ function createProjectCard(project, index) {
   card.style.setProperty('--reveal-delay', `${index * 60}ms`);
 
   const media = element('div', { className: 'project-card__media' });
-  media.append(element('img', {
-    attributes: {
-      src: project.image,
-      alt: project.alt,
-      width: '1586',
-      height: '992',
-      loading: 'lazy',
-      decoding: 'async'
-    }
-  }));
+  media.append(element('img', { attributes: projectImageAttributes(project) }));
 
   const body = element('div', { className: 'project-card__body' });
   const meta = element('div', { className: 'project-card__meta' });
-  meta.append(element('span', { className: 'project-card__type', text: 'Projeto acadêmico' }));
+  meta.append(element('span', { className: 'project-card__type', text: project.kind || 'Projeto' }));
+  if (project.role) meta.append(element('span', { className: 'project-card__role', text: project.role }));
   if (project.year) meta.append(element('span', { className: 'project-card__year', text: project.year }));
 
   body.append(meta, element('h3', { text: project.title }));
@@ -390,7 +448,9 @@ function renderGallery(items, media) {
 }
 
 function renderAbout(about, person) {
-  if (!about?.paragraphs?.length && !about?.skillGroups?.length) return;
+  const lead = about?.lead ?? about?.paragraphs ?? [];
+  if (!lead.length && !about?.skillGroups?.length) return;
+
   const section = query(SELECTORS.aboutSection);
   const media = query(SELECTORS.aboutMedia);
   const content = query(SELECTORS.aboutContent);
@@ -414,10 +474,27 @@ function renderAbout(about, person) {
 
   const heading = element('h2', { text: about.heading, attributes: { id: 'about-heading', 'data-reveal': '' } });
   const copy = element('div', { className: 'about__copy', attributes: { 'data-reveal': '' } });
-  about.paragraphs.forEach((paragraph) => copy.append(element('p', { text: paragraph })));
+
+  lead.forEach((paragraph) => copy.append(element('p', { text: paragraph })));
+
+  const more = about.details ?? [];
+  if (more.length) {
+    const details = element('details', { className: 'about__more' });
+    const body = element('div', { className: 'about__more-body' });
+    more.forEach((paragraph) => body.append(element('p', { text: paragraph })));
+    details.append(
+      element('summary', { className: 'about__more-summary', text: about.detailsLabel || 'Ler mais' }),
+      body
+    );
+    copy.append(details);
+  }
+
+  (about.closing ?? []).forEach((paragraph) => {
+    copy.append(element('p', { className: 'about__closing', text: paragraph }));
+  });
 
   const groups = element('div', { className: 'skill-groups' });
-  about.skillGroups.forEach((group, index) => {
+  (about.skillGroups ?? []).forEach((group, index) => {
     const wrapper = element('div', { className: 'skill-group', attributes: { 'data-reveal': '' } });
     wrapper.style.setProperty('--reveal-delay', `${index * 60}ms`);
     const items = element('div', { className: 'skill-group__items' });
@@ -507,7 +584,7 @@ export async function loadContent() {
   const notice = query(SELECTORS.notice);
 
   try {
-    const response = await fetch('./data/content.json', { cache: 'no-store' });
+    const response = await fetch('./data/content.json', { headers: { Accept: 'application/json' } });
     if (!response.ok) throw new Error(`HTTP ${response.status}`);
     return await response.json();
   } catch (error) {
@@ -524,7 +601,7 @@ export async function loadContent() {
 export function renderPortfolio(content) {
   renderMeta(content);
   renderNavigation(content);
-  renderHero(content.hero);
+  renderHero(content.hero, content.person);
   renderTech(content.techMarquee);
   renderProjects(content.projects);
   renderAbout(content.about, content.person);

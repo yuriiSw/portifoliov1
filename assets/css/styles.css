@@ -36,7 +36,7 @@
   --maxw: 1160px;
   --gutter: clamp(20px, 5vw, 56px);
   --space-section: clamp(104px, 15vh, 200px);
-  --header-h: 52px;
+  --header-h: 64px;
   --ease: cubic-bezier(0.16, 1, 0.3, 1);
   --ease-out: cubic-bezier(0.22, 0.61, 0.36, 1);
   --dur: 0.9s;
@@ -247,9 +247,18 @@ h3 {
   align-items: center;
   gap: 10px;
   min-width: 0;
+  padding: 5px 10px 5px 5px;
+  border: 1px solid transparent;
+  border-radius: 14px;
   color: var(--text);
   letter-spacing: -0.01em;
   white-space: nowrap;
+  transition: background 0.25s ease, border-color 0.25s ease;
+}
+
+.nav__brand:hover {
+  border-color: var(--border);
+  background: rgba(255, 255, 255, 0.035);
 }
 
 .nav__mark {
@@ -318,62 +327,70 @@ html.is-scrolled .nav__role {
   position: relative;
   display: inline-flex;
   align-items: center;
-  padding-block: 15px;
+  min-height: 38px;
+  padding: 9px 12px;
+  border: 1px solid transparent;
+  border-radius: 999px;
   color: var(--text-dim);
   font-size: 0.8125rem;
   font-weight: 400;
   line-height: 1;
-  transition: color 0.25s ease;
+  transition: color 0.25s ease, background 0.25s ease, border-color 0.25s ease;
 }
 
 .nav__cta {
   padding: 9px 16px;
-  border: 1px solid var(--border-strong);
-  border-radius: 999px;
-  background: rgba(255, 255, 255, 0.02);
+  border-color: var(--text);
+  background: var(--text);
+  color: var(--bg);
+  font-weight: 600;
+}
+
+.nav__cta:hover {
+  border-color: #e6e6eb;
+  background: #e6e6eb;
+  color: var(--bg);
+}
+
+.nav__link:hover:not(.nav__cta),
+.nav__link[aria-current="location"]:not(.nav__cta) {
   color: var(--text);
-  font-weight: 500;
-  transition: color 0.25s ease, background 0.25s ease, border-color 0.25s ease;
+}
+
+/* Cápsula que desliza entre os itens: substitui a linha sob o link.
+   Posição e largura vêm de --indicator-x / --indicator-width (main.js). */
+.nav__links {
+  position: relative;
+}
+
+.nav__indicator {
+  position: absolute;
+  top: 50%;
+  left: 0;
+  width: var(--indicator-width, 0px);
+  height: 34px;
+  margin: 0;
+  transform: translate3d(var(--indicator-x, 0px), -50%, 0);
+  border: 1px solid rgba(255, 255, 255, 0.13);
+  border-radius: 999px;
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.14), rgba(255, 255, 255, 0.055));
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.09),
+    0 10px 24px -16px rgba(0, 0, 0, 0.95);
+  opacity: 0;
+  pointer-events: none;
+  transition:
+    transform 0.5s var(--ease),
+    width 0.5s var(--ease),
+    opacity 0.3s ease;
+}
+
+.nav__indicator.is-visible {
+  opacity: 1;
 }
 
 .nav__cta::after {
   content: none;
-}
-
-.nav__cta:hover {
-  border-color: rgba(255, 255, 255, 0.32);
-  background: var(--surface-hover);
-}
-
-.nav__link::after {
-  position: absolute;
-  right: 0;
-  bottom: 9px;
-  left: 0;
-  height: 1px;
-  content: "";
-  background: currentColor;
-  opacity: 0;
-  transform: scaleX(0.4);
-  transition: opacity 0.3s var(--ease), transform 0.4s var(--ease);
-}
-
-.nav__link:hover,
-.nav__link[aria-current="true"] {
-  color: var(--text);
-}
-
-.nav__link:hover::after,
-.nav__link[aria-current="true"]::after {
-  opacity: 0.6;
-  transform: scaleX(1);
-}
-
-.nav__link[aria-current="true"]::after {
-  bottom: 8px;
-  height: 2px;
-  background: var(--accent);
-  opacity: 1;
 }
 
 .nav__icon {
@@ -418,6 +435,7 @@ html.is-scrolled .nav__role {
 
 .menu-button {
   display: none;
+  flex: none;
   width: 44px;
   height: 44px;
   padding: 0;
@@ -534,14 +552,13 @@ html.is-scrolled .nav__role {
 }
 
 .mobile-menu .nav__link {
+  min-height: 0;
+  padding-inline: 0;
+  border: 0;
   color: var(--text);
   font-size: clamp(2.25rem, 11vw, 4rem);
   font-weight: 600;
   letter-spacing: -0.045em;
-}
-
-.mobile-menu .nav__link::after {
-  content: none;
 }
 
 .mobile-menu .nav__cta {
@@ -597,6 +614,73 @@ body.menu-open {
   background: var(--accent);
   box-shadow: 0 0 0 4px rgba(41, 151, 255, 0.12), 0 0 16px rgba(41, 151, 255, 0.7);
   content: "";
+}
+
+/* Selo de disponibilidade */
+.hero__status {
+  display: flex;
+  width: fit-content;
+  max-width: 100%;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 9px;
+  margin: 0 0 clamp(18px, 2.6vh, 26px);
+  padding: 7px 15px 7px 12px;
+  border: 1px solid rgba(41, 151, 255, 0.26);
+  border-radius: 999px;
+  background: rgba(41, 151, 255, 0.07);
+  color: var(--text-dim);
+  font-size: 0.75rem;
+  letter-spacing: -0.005em;
+}
+
+.hero__status-dot {
+  flex: none;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: #34c759;
+  box-shadow: 0 0 0 3px rgba(52, 199, 89, 0.16);
+}
+
+.hero__status-sep {
+  color: rgba(255, 255, 255, 0.22);
+}
+
+.hero__status-place {
+  color: var(--text-faint);
+}
+
+/* Números que provam o trabalho */
+.hero__stats {
+  display: flex;
+  flex-wrap: wrap;
+  gap: clamp(24px, 4vw, 56px);
+  max-width: 780px;
+  margin: clamp(38px, 5.6vh, 60px) 0 0;
+  padding-top: clamp(22px, 3.2vh, 32px);
+  border-top: 1px solid var(--border);
+}
+
+.hero__stat {
+  margin: 0;
+}
+
+.hero__stat-value {
+  color: var(--text);
+  font-size: clamp(1.5rem, 2.6vw, 2.125rem);
+  font-weight: 600;
+  letter-spacing: -0.04em;
+  line-height: 1;
+  font-variant-numeric: tabular-nums;
+}
+
+.hero__stat-label {
+  max-width: 22ch;
+  margin: 8px 0 0;
+  color: var(--text-faint);
+  font-size: 0.75rem;
+  line-height: 1.45;
 }
 
 .hero h1 {
@@ -846,7 +930,9 @@ body.menu-open {
 
 .project-card__meta {
   display: flex;
+  flex-wrap: wrap;
   align-items: center;
+  row-gap: 8px;
   min-height: 24px;
   margin-bottom: 20px;
   color: var(--text-faint);
@@ -861,9 +947,17 @@ body.menu-open {
   border-radius: 999px;
 }
 
-.project-card__year::before {
+.project-card__year::before,
+.project-card__role::before {
   margin-inline: 10px;
   content: "·";
+}
+
+.project-card__role {
+  color: var(--text-faint);
+  font-size: 0.75rem;
+  letter-spacing: 0;
+  text-transform: none;
 }
 
 .project-card h3 {
@@ -1126,7 +1220,72 @@ body.menu-open {
 
 .about__copy p:last-child {
   margin-bottom: 0;
+}
+
+.about__copy > p:last-of-type {
   color: var(--text);
+}
+
+.about__closing {
+  color: var(--text);
+}
+
+/* História completa sob demanda: 424 palavras que não empurram o conteúdo */
+.about__more {
+  margin: 1.4em 0;
+  border-top: 1px solid var(--border);
+  border-bottom: 1px solid var(--border);
+}
+
+.about__more-summary {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 14px 0;
+  color: var(--text);
+  font-size: 0.875rem;
+  font-weight: 500;
+  letter-spacing: -0.01em;
+  list-style: none;
+  cursor: pointer;
+}
+
+.about__more-summary::-webkit-details-marker {
+  display: none;
+}
+
+.about__more-summary::after {
+  margin-left: auto;
+  color: var(--accent);
+  content: "+";
+  font-size: 1.125rem;
+  font-weight: 400;
+  line-height: 1;
+  transition: transform 0.4s var(--ease);
+}
+
+.about__more[open] .about__more-summary::after {
+  transform: rotate(45deg);
+}
+
+.about__more-body {
+  padding-bottom: 1.2em;
+  animation: details-in 0.5s var(--ease);
+}
+
+.about__more-body p {
+  margin-bottom: 1.15em;
+}
+
+.about__more-body p:last-child {
+  margin-bottom: 0;
+}
+
+@keyframes details-in {
+  from {
+    opacity: 0;
+    transform: translateY(-6px);
+  }
 }
 
 .skill-groups {
@@ -1421,22 +1580,8 @@ body.menu-open {
   filter: blur(0);
 }
 
-/* Entrada escalonada do hero (um bloco por vez) */
-.js-ready .hero__content > :nth-child(1) {
-  transition-delay: 80ms;
-}
-
-.js-ready .hero__content > :nth-child(2) {
-  transition-delay: 200ms;
-}
-
-.js-ready .hero__content > :nth-child(3) {
-  transition-delay: 340ms;
-}
-
-.js-ready .hero__content > :nth-child(4) {
-  transition-delay: 460ms;
-}
+/* A cascata de entrada do hero é definida por --reveal-delay no render.js,
+   para não depender da posição do elemento no DOM. */
 
 /* 13. Responsivo */
 @media (max-width: 1000px) {
@@ -1455,6 +1600,16 @@ body.menu-open {
 }
 
 @media (max-width: 760px) {
+  /* Em telas estreitas o cargo na navbar empurrava o botão do menu para fora. */
+  .nav__role {
+    display: none;
+  }
+
+  .nav__brand {
+    flex: 1 1 auto;
+    min-width: 0;
+  }
+
   .section {
     padding-block: clamp(88px, 12vh, 128px);
   }
@@ -1751,3 +1906,228 @@ html.is-scrolled .site-header {
     filter: none;
   }
 }
+
+/* 15. Conteúdo essencial quando o JavaScript não carrega */
+.fallback {
+  display: grid;
+  align-items: center;
+  min-height: 100svh;
+  padding-block: clamp(104px, 14vh, 160px) 80px;
+}
+
+.fallback__inner {
+  max-width: 720px;
+}
+
+.fallback h1 {
+  margin-bottom: 12px;
+  font-size: clamp(2.6rem, 8vw, 4.5rem);
+  letter-spacing: -0.045em;
+  line-height: 1;
+}
+
+.fallback__role {
+  margin-bottom: 24px;
+  color: var(--text-dim);
+}
+
+.fallback__text {
+  max-width: 58ch;
+  color: var(--text-dim);
+}
+
+.fallback__text a {
+  border-bottom: 1px solid var(--border-strong);
+  color: var(--text);
+}
+
+.fallback__note {
+  max-width: 52ch;
+  color: var(--text-faint);
+  font-size: 0.8125rem;
+}
+
+/* 16. Custo de pintura em telas pequenas
+   Grão fixo, halo de 90px e saturação do header são os efeitos mais caros. */
+@media (max-width: 760px), (hover: none) {
+  body::before {
+    display: none;
+  }
+
+  .hero__halo {
+    filter: blur(46px);
+    opacity: 0.8;
+  }
+
+  .site-header {
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+  }
+
+  .hero__stats {
+    gap: 20px 28px;
+  }
+}
+
+/* 17. Impressão — Ctrl+P gera um currículo limpo em PDF */
+@media print {
+  :root {
+    --bg: #ffffff;
+    --bg-elev: #ffffff;
+    --text: #111111;
+    --text-dim: #333333;
+    --text-faint: #555555;
+    --accent: #0b5cad;
+    --border: rgba(0, 0, 0, 0.2);
+    --border-strong: rgba(0, 0, 0, 0.45);
+    color-scheme: light;
+  }
+
+  html,
+  body {
+    background: #fff;
+    color: #111;
+    font-size: 10.5pt;
+    line-height: 1.5;
+  }
+
+  body::before,
+  .site-header,
+  .mobile-menu,
+  .scroll-progress,
+  .load-notice,
+  .skip-link,
+  .hero__halo,
+  .hero::after,
+  .scroll-cue,
+  .hero__actions,
+  .hero__status,
+  .hero__stats,
+  .tech-strip,
+  .projects,
+  .testimonials,
+  .about__media,
+  .gallery__btn,
+  .gallery__dots,
+  .gallery__count,
+  .social-links,
+  .footer__top {
+    display: none !important;
+  }
+
+  [data-reveal],
+  .js-ready [data-reveal] {
+    opacity: 1 !important;
+    transform: none !important;
+    filter: none !important;
+  }
+
+  .section {
+    padding-block: 18px;
+    border-top: 1px solid var(--border);
+  }
+
+  .hero,
+  .hero__inner {
+    display: block;
+    min-height: auto;
+    padding: 0 0 18px;
+    overflow: visible;
+  }
+
+  .hero h1 {
+    margin-bottom: 10px;
+    font-size: 26pt;
+  }
+
+  .hero__subheadline {
+    max-width: none;
+    margin-bottom: 0;
+    font-size: 11pt;
+  }
+
+  .section-heading {
+    margin-bottom: 16px;
+  }
+
+  .section-heading h2,
+  .about__content h2,
+  .contact h2 {
+    font-size: 16pt;
+    line-height: 1.2;
+  }
+
+  .section-kicker {
+    margin-bottom: 6px;
+    font-size: 8pt;
+  }
+
+  .about__grid,
+  .timeline__item {
+    display: block;
+  }
+
+  .about__copy {
+    max-width: none;
+    margin-bottom: 20px;
+    color: #222;
+  }
+
+  .about__more {
+    border: 0;
+    margin: 0;
+  }
+
+  .about__more-summary {
+    display: none;
+  }
+
+  .about__more-body {
+    display: block !important;
+    padding-bottom: 0;
+    animation: none;
+  }
+
+  .timeline {
+    padding-left: 18px;
+  }
+
+  .timeline::before,
+  .timeline__item::before {
+    display: none;
+  }
+
+  .timeline__item {
+    padding-bottom: 14px;
+  }
+
+  .timeline__role {
+    font-size: 11.5pt;
+  }
+
+  .contact {
+    padding-block: 18px;
+    border-top: 1px solid var(--border);
+  }
+
+  .contact__email {
+    margin-bottom: 12px;
+    font-size: 14pt;
+  }
+
+  .contact::before,
+  .project-card::after,
+  .button::after {
+    display: none !important;
+  }
+
+  .footer {
+    padding-block: 10px;
+  }
+
+  a {
+    color: #0b5cad;
+    text-decoration: none;
+  }
+}
+

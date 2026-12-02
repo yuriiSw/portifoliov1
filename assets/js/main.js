@@ -86,6 +86,10 @@ function setupHeroParallax() {
   }, { passive: true });
 }
 
+function notifyNavChange() {
+  window.dispatchEvent(new CustomEvent('nav:active-change'));
+}
+
 function setupActiveNavigation() {
   const links = [...document.querySelectorAll('[data-nav-link]')];
   const sections = links
@@ -93,9 +97,28 @@ function setupActiveNavigation() {
     .filter(Boolean);
   if (!links.length || !sections.length || !('IntersectionObserver' in window)) return;
 
+  const setActive = (id) => {
+    let changed = false;
+
+    links.forEach((link) => {
+      const shouldBeActive = link.dataset.navLink === id;
+      const isActive = link.getAttribute('aria-current') === 'location';
+
+      if (shouldBeActive && !isActive) {
+        link.setAttribute('aria-current', 'location');
+        changed = true;
+      } else if (!shouldBeActive && isActive) {
+        link.removeAttribute('aria-current');
+        changed = true;
+      }
+    });
+
+    if (changed) notifyNavChange();
+  };
+
   const clearActiveAtTop = () => {
     if (window.scrollY > Math.min(window.innerHeight * 0.5, 400)) return;
-    links.forEach((link) => link.removeAttribute('aria-current'));
+    setActive(null);
   };
 
   const observer = new IntersectionObserver((entries) => {
@@ -104,18 +127,54 @@ function setupActiveNavigation() {
       .sort((a, b) => b.intersectionRatio - a.intersectionRatio)[0];
     if (!visible) return;
 
-    links.forEach((link) => {
-      if (link.dataset.navLink === visible.target.id) {
-        link.setAttribute('aria-current', 'true');
-      } else {
-        link.removeAttribute('aria-current');
-      }
-    });
+    setActive(visible.target.id);
   }, { rootMargin: '-40% 0px -45% 0px', threshold: [0, 0.25, 0.5] });
 
   sections.forEach((section) => observer.observe(section));
   window.addEventListener('scroll', clearActiveAtTop, { passive: true });
   clearActiveAtTop();
+}
+
+/* Cápsula que acompanha o item ativo e desliza até o item sob o cursor. */
+function setupNavIndicator() {
+  const list = document.querySelector('[data-nav-links]');
+  const indicator = list?.querySelector('[data-nav-indicator]');
+  if (!list || !indicator) return;
+
+  let hovered = null;
+
+  const current = () => hovered ?? list.querySelector('.nav__link[aria-current="location"]:not(.nav__cta)');
+
+  const sync = () => {
+    const link = current();
+
+    if (!link) {
+      indicator.classList.remove('is-visible');
+      return;
+    }
+
+    const listBox = list.getBoundingClientRect();
+    const box = link.getBoundingClientRect();
+
+    indicator.style.setProperty('--indicator-x', `${box.left - listBox.left}px`);
+    indicator.style.setProperty('--indicator-width', `${box.width}px`);
+    indicator.classList.add('is-visible');
+  };
+
+  list.addEventListener('pointerover', (event) => {
+    const link = event.target.closest('.nav__link');
+    hovered = link && !link.classList.contains('nav__cta') ? link : null;
+    sync();
+  });
+
+  list.addEventListener('pointerleave', () => {
+    hovered = null;
+    sync();
+  });
+
+  window.addEventListener('nav:active-change', sync);
+  window.addEventListener('resize', sync, { passive: true });
+  sync();
 }
 
 function setupImageFallbacks() {
@@ -257,7 +316,12 @@ function safe(fn) {
 
 async function init() {
   const content = await loadContent();
-  if (!content) return;
+
+  if (!content) {
+    // Sem JSON o site ainda precisa comunicar o essencial: mostra o bloco estático.
+    document.getElementById('fallback')?.removeAttribute('hidden');
+    return;
+  }
 
   renderPortfolio(content);
   document.documentElement.classList.add('js-ready');
@@ -268,6 +332,7 @@ async function init() {
     setupReveal,
     setupHeroParallax,
     setupActiveNavigation,
+    setupNavIndicator,
     setupImageFallbacks,
     setupScrollState,
     setupSpotlight,

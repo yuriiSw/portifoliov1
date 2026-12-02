@@ -7,18 +7,43 @@ Site estático, responsivo e orientado a dados. O conteúdo profissional fica ce
 - Edite textos, links, competências, experiências e projetos em `data/content.json`.
 - Para adicionar um projeto, inclua um novo objeto em `projects` e salve a imagem em `assets/img/`.
 - A galeria da seção "Sobre" vem de `person.gallery` no JSON (array de `{ src, alt }`). As fotos ficam em `assets/img/galeria-*.webp`, em 4:5 (1200×1500, WebP q86). Para acrescentar uma, salve o arquivo e adicione um objeto ao array — o carrossel se ajusta sozinho.
-- O campo `person.resumeUrl` permanece vazio até a definição do PDF oficial. Ao publicar um currículo, coloque o PDF em `assets/` e informe o caminho relativo no JSON.
-- Atualize `meta.url`, `robots.txt` e `sitemap.xml` caso o nome do repositório seja diferente de `portfolio-ultra-dark`.
+- O campo `person.resumeUrl` permanece vazio até a definição do PDF oficial. Ao publicar um currículo, coloque o PDF em `assets/` e informe o caminho relativo no JSON — o botão "Currículo" aparece sozinho na navbar.
+- Atualize `meta.url`, `robots.txt`, `sitemap.xml` e os metadados de `index.html` caso o nome do repositório seja diferente de `portifolio` (publicado em `https://yuriisw.github.io/portifolio/`).
+- Os metadados sociais (`og:*`, `twitter:*`) e o `<title>` também ficam fixos em `index.html`, porque redes sociais não executam JavaScript. Ao mudar nome, cargo ou imagem de compartilhamento, atualize **os dois lugares**: `index.html` e `data/content.json`.
+
+### Campos do JSON que alimentam a página
+
+| Campo | Efeito |
+| --- | --- |
+| `person.availability` | Selo verde "Disponível para oportunidades" no topo do hero |
+| `hero.highlights` | Linha de números (`value` / `label`) abaixo dos botões; omita para remover |
+| `projects[].kind` | Etiqueta do card (`TCC`, `Acadêmico`, `Pessoal`…) |
+| `projects[].role` | Sua participação no projeto; aparece ao lado da etiqueta |
+| `projects[].featured` | Só um projeto deve ficar `true`: ele ocupa a largura toda e os demais vão para o grid de duas colunas |
+| `projects[].image*` | `image` (WebP grande), `imageSmall` (WebP 800 px, usado em telas pequenas), `imageWidth` / `imageHeight` (evitam salto de layout) |
+| `about.lead` | Parágrafos sempre visíveis |
+| `about.details` + `about.detailsLabel` | Parágrafos escondidos atrás de "Ler a história completa" |
+| `about.closing` | Parágrafos finais, destacados |
+
+### Imagens
+
+- As artes dos projetos estão em **WebP** (`assets/img/*.webp`) com uma variante de 800 px (`*-800.webp`). O total caiu de ~4,4 MB (PNG) para ~200 KB.
+- Os `.png` originais continuam na pasta como fonte, mas não são mais referenciados pela página. Se for editar uma arte, salve o PNG, gere novamente o WebP e mantenha as duas variantes.
+- `assets/img/og-image.png` é a imagem de compartilhamento (1200×630). Ela precisa continuar existindo nesse caminho.
+
+## Currículo em PDF a partir da página
+
+O site tem folha de estilo de impressão: **Ctrl+P → Salvar como PDF** gera um currículo limpo, sem menu, sem imagens e com a história completa já aberta. Serve como solução provisória enquanto o PDF oficial não existe.
 
 ## Executar localmente
 
 O carregamento do JSON exige um servidor HTTP local:
 
 ```powershell
-python -m http.server 8000 --directory portfolio-ultra-dark
+python -m http.server 8000 --directory portifolio
 ```
 
-Abra `http://localhost:8000`. Ao abrir `index.html` diretamente, o site exibe um aviso discreto porque navegadores bloqueiam `fetch()` em `file://`.
+Abra `http://localhost:8000`. Ao abrir `index.html` diretamente, o navegador bloqueia `fetch()` em `file://`; nesse caso o site mostra um bloco de conteúdo essencial em vez de uma página vazia.
 
 ## Publicar no GitHub Pages
 

@@ -2,7 +2,7 @@
   "meta": {
     "siteTitle": "Yuri Woycick — Analista de Suporte Júnior",
     "siteDescription": "Atuo em suporte técnico N1, infraestrutura e automação de dados. Bacharel em Sistemas de Informação pela FMU, com passagens por Procon-SP e Mercado Livre.",
-    "url": "https://yuriisw.github.io/portfolio-ultra-dark/",
+    "url": "https://yuriisw.github.io/portifolio/",
     "ogImage": "./assets/img/og-image.png",
     "locale": "pt-BR",
     "themeColor": "#000000",
@@ -22,6 +22,7 @@
     "role": "Analista de Suporte Júnior",
     "tagline": "Comecei desmontando aparelhos. Hoje desmonto problemas.",
     "location": "São Bernardo do Campo, SP",
+    "availability": "Disponível para oportunidades",
     "email": "yuriwoycick@gmail.com",
     "avatar": "",
     "gallery": [
@@ -43,7 +44,12 @@
     "headline": "Suporte que resolve.\nDados que organizam.",
     "subheadline": "Bacharel em Sistemas de Informação. Atuo em suporte N1 e Field Service — de pessoas a equipamentos, e da planilha à automação.",
     "primaryCta": { "label": "Ver projetos", "url": "#projetos" },
-    "secondaryCta": { "label": "Conhecer trajetória", "url": "#experiencia" }
+    "secondaryCta": { "label": "Conhecer trajetória", "url": "#experiencia" },
+    "highlights": [
+      { "value": "500+", "label": "kits de TI renovados no Procon-SP" },
+      { "value": "50 mil+", "label": "registros automatizados em planilha" },
+      { "value": "N1 · N2", "label": "suporte presencial e remoto" }
+    ]
   },
   "techMarquee": [
     "Service Desk N1",
@@ -63,9 +69,14 @@
   "projects": [
     {
       "title": "Alerta Med",
+      "kind": "TCC",
       "year": null,
+      "role": "UX, banco MongoDB e testes",
       "summary": "Trabalho de conclusão de curso feito em equipe de sete pessoas. Participei de ponta a ponta: da ideia à configuração do banco MongoDB, passando por UX, testes e correções até a apresentação final.",
-      "image": "./assets/img/alerta-med.png",
+      "image": "./assets/img/alerta-med.webp",
+      "imageSmall": "./assets/img/alerta-med-800.webp",
+      "imageWidth": 1586,
+      "imageHeight": 992,
       "alt": "Cruz médica translúcida com símbolo de acessibilidade em fundo escuro",
       "tags": ["Acessibilidade", "UX", "MongoDB", "Python"],
       "liveUrl": "",
@@ -74,38 +85,53 @@
     },
     {
       "title": "Sistema de Locadora",
+      "kind": "Acadêmico",
       "year": null,
+      "role": "Front-end, back-end e integração",
       "summary": "Projeto acadêmico com autenticação e CRUD completo. Atuei no front-end, no back-end e na integração com o banco de dados.",
-      "image": "./assets/img/sistema-locadora.png",
+      "image": "./assets/img/sistema-locadora.webp",
+      "imageSmall": "./assets/img/sistema-locadora-800.webp",
+      "imageWidth": 1586,
+      "imageHeight": 992,
       "alt": "Claquete translúcida conectada a um banco de dados em fundo escuro",
       "tags": ["Front-end", "Back-end", "Banco de dados"],
       "liveUrl": "",
       "codeUrl": "https://github.com/yuriiSw/Projeto-Locadora-",
-      "featured": true
+      "featured": false
     },
     {
       "title": "Base de RH",
+      "kind": "Acadêmico",
       "year": null,
+      "role": "Modelagem, validações e exportação",
       "summary": "Banco de dados para Recursos Humanos com relacionamento entre tabelas, validações, gráficos e exportação para Excel.",
-      "image": "./assets/img/base-rh.png",
+      "image": "./assets/img/base-rh.webp",
+      "imageSmall": "./assets/img/base-rh-800.webp",
+      "imageWidth": 1586,
+      "imageHeight": 992,
       "alt": "Banco de dados translúcido conectado a quatro tabelas em fundo escuro",
       "tags": ["Banco de dados", "Excel", "Validações"],
       "liveUrl": "",
       "codeUrl": "https://github.com/yuriiSw/BD_RH_FMU_Yuri_5s",
-      "featured": true
+      "featured": false
     }
   ],
   "about": {
     "heading": "Como cheguei até aqui",
-    "paragraphs": [
+    "lead": [
       "Minha relação com a tecnologia começou antes de eu entender como ela funcionava. Começou com uma chave de fenda.",
-      "Eu abria aparelhos para descobrir o que havia dentro e, depois, tentava montá-los novamente. Celulares da família, computadores antigos e equipamentos que haviam parado de funcionar se transformavam em objetos de investigação. Eu não queria apenas consertá-los. Queria entender o que tinha acontecido.",
+      "Eu abria aparelhos para descobrir o que havia dentro e, depois, tentava montá-los novamente. Celulares da família, computadores antigos e equipamentos que haviam parado de funcionar se transformavam em objetos de investigação. Eu não queria apenas consertá-los. Queria entender o que tinha acontecido."
+    ],
+    "detailsLabel": "Ler a história completa",
+    "details": [
       "Com o tempo, essa curiosidade se transformou em paixão pelo estudo. Passei a buscar não apenas respostas para os problemas que apareciam, mas também conhecimento para compreender como a tecnologia é construída, aplicada e aperfeiçoada. Foi essa vontade de aprender que me levou a estudar Sistemas de Informação e a me aprofundar em programação, bancos de dados, redes, infraestrutura, suporte e análise de dados.",
       "Para mim, tecnologia e suporte caminham juntos. Toda tecnologia existe para atender a uma necessidade — diretamente, quando ajuda uma pessoa a realizar uma tarefa, ou indiretamente, quando sustenta processos, sistemas e serviços que tornam essa tarefa possível. Por isso, dar suporte não é apenas corrigir uma falha. É garantir que a tecnologia cumpra seu propósito.",
       "Na prática, isso significa ouvir o usuário, investigar a origem do problema, analisar equipamentos, sistemas, redes e dados, aplicar a solução adequada e documentar o que foi feito. Também significa traduzir a linguagem técnica, orientar pessoas e contribuir para que os processos se tornem mais claros, seguros e eficientes.",
       "Minha formação e minhas experiências profissionais reforçaram essa visão. Cada situação prática também se tornou uma oportunidade de estudo: entender uma nova ferramenta, pesquisar uma causa, testar uma solução, organizar informações ou encontrar uma maneira melhor de executar uma tarefa. Aprender, para mim, não é uma etapa separada do trabalho. É parte do próprio trabalho.",
       "Nos últimos tempos, também venho estudando e utilizando inteligência artificial como apoio nas minhas tarefas e nos meus estudos. Tenho aprendido a usá-la como uma ferramenta de pesquisa, organização, revisão, geração de ideias e exploração de possibilidades. O que mais me interessa é perceber como a IA pode auxiliar o raciocínio sem substituir a análise humana: ela ajuda a acelerar caminhos, mas exige perguntas bem formuladas, senso crítico e conferência das informações.",
-      "A tecnologia continua mudando, e é justamente essa transformação constante que mantém meu interesse. Quanto mais aprendo, mais percebo que sempre existe algo novo para investigar, compreender e aplicar.",
+      "A tecnologia continua mudando, e é justamente essa transformação constante que mantém meu interesse. Quanto mais aprendo, mais percebo que sempre existe algo novo para investigar, compreender e aplicar."
+    ],
+    "closing": [
       "A ferramenta mudou desde aquela primeira chave de fenda. A curiosidade, não.",
       "Continuo buscando entender como a tecnologia pode funcionar melhor — e como posso ajudar pessoas e processos a utilizá-la com mais clareza, segurança e eficiência."
     ],

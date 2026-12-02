@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://yuriisw.github.io/portfolio-ultra-dark/sitemap.xml
+Sitemap: https://yuriisw.github.io/portifolio/sitemap.xml
