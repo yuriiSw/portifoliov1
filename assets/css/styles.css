@@ -1452,47 +1452,7 @@ body.menu-open {
   color: var(--text);
 }
 
-/* 10. Depoimentos */
-.testimonials__grid {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: clamp(20px, 2.4vw, 32px);
-}
-
-.testimonial {
-  position: relative;
-  padding: clamp(28px, 3.4vw, 44px);
-  overflow: hidden;
-  border: 1px solid var(--border);
-  border-radius: var(--radius-lg);
-  background: linear-gradient(180deg, rgba(255, 255, 255, 0.045), rgba(255, 255, 255, 0.012));
-}
-
-.testimonial::before {
-  position: absolute;
-  top: -30px;
-  left: 18px;
-  color: rgba(41, 151, 255, 0.16);
-  content: "\201C";
-  font-size: 10rem;
-  font-weight: 700;
-  line-height: 1;
-}
-
-.testimonial blockquote {
-  position: relative;
-  margin: 0 0 28px;
-  font-size: clamp(1.0625rem, 1.5vw, 1.25rem);
-  line-height: 1.55;
-}
-
-.testimonial cite {
-  color: var(--text-dim);
-  font-size: 0.8125rem;
-  font-style: normal;
-}
-
-/* 11. Contato e rodapé */
+/* 10. Contato e rodapé */
 .contact {
   overflow: hidden;
   border-top: 1px solid var(--border);
@@ -1705,7 +1665,6 @@ body.menu-open {
   }
 
   .projects__grid,
-  .testimonials__grid,
   .about__grid {
     grid-template-columns: 1fr;
   }
@@ -2084,7 +2043,6 @@ html.is-scrolled .site-header {
   .hero__stats,
   .tech-strip,
   .projects,
-  .testimonials,
   .about__media,
   .gallery__btn,
   .gallery__dots,
