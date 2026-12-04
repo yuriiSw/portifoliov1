@@ -71,7 +71,7 @@
     {
       "title": "Alerta Med",
       "kind": "TCC",
-      "year": null,
+      "year": "2025",
       "role": "UX, banco MongoDB e testes",
       "summary": "Trabalho de conclusão de curso feito em equipe de sete pessoas. Participei de ponta a ponta: da ideia à configuração do banco MongoDB, passando por UX, testes e correções até a apresentação final.",
       "image": "./assets/img/alerta-med.webp",
@@ -87,7 +87,7 @@
     {
       "title": "Sistema de Locadora",
       "kind": "Acadêmico",
-      "year": null,
+      "year": "2024",
       "role": "Front-end, back-end e integração",
       "summary": "Projeto acadêmico com autenticação e CRUD completo. Atuei no front-end, no back-end e na integração com o banco de dados.",
       "image": "./assets/img/sistema-locadora.webp",
@@ -103,7 +103,7 @@
     {
       "title": "Base de RH",
       "kind": "Acadêmico",
-      "year": null,
+      "year": "2024",
       "role": "Modelagem, validações e exportação",
       "summary": "Banco de dados para Recursos Humanos com relacionamento entre tabelas, validações, gráficos e exportação para Excel.",
       "image": "./assets/img/base-rh.webp",
@@ -239,7 +239,6 @@
       "url": ""
     }
   ],
-  "testimonials": [],
   "contact": {
     "heading": "Vamos conversar.",
     "text": "Estou aberto a posições de Analista de Suporte Júnior, Técnico de Suporte, Service Desk N1, Field Service e Analista de Infraestrutura Júnior. Também tenho interesse em oportunidades de Analista de Dados Júnior e Desenvolvedor Backend Júnior. Disponibilidade para trabalho presencial, híbrido ou remoto no ABC Paulista e em São Paulo capital.",

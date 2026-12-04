@@ -15,8 +15,6 @@ const SELECTORS = {
   aboutContent: '[data-about-content]',
   experienceSection: '[data-experience-section]',
   experienceList: '[data-experience-list]',
-  testimonialsSection: '[data-testimonials-section]',
-  testimonialsGrid: '[data-testimonials-grid]',
   contactSection: '[data-contact-section]',
   contactContent: '[data-contact-content]',
   footer: '[data-footer]',
@@ -575,21 +573,6 @@ function renderExperience(items) {
   section.hidden = false;
 }
 
-function renderTestimonials(items) {
-  if (!items?.length) return;
-  const section = query(SELECTORS.testimonialsSection);
-  const cards = items.map((item, index) => {
-    const card = element('article', { className: 'testimonial', attributes: { 'data-reveal': '' } });
-    card.style.setProperty('--reveal-delay', `${index * 60}ms`);
-    const quote = element('blockquote');
-    quote.append(element('p', { text: item.quote }));
-    card.append(quote, element('cite', { text: `${item.author} — ${item.role}` }));
-    return card;
-  });
-  query(SELECTORS.testimonialsGrid).replaceChildren(...cards);
-  section.hidden = false;
-}
-
 function renderContact(contact, person) {
   if (!contact?.email) return;
   const section = query(SELECTORS.contactSection);
@@ -647,7 +630,6 @@ export function renderPortfolio(content) {
   renderProjects(content.projects);
   renderAbout(content.about, content.person);
   renderExperience(content.experience);
-  renderTestimonials(content.testimonials);
   renderContact(content.contact, content.person);
   renderFooter(content.footer);
 }

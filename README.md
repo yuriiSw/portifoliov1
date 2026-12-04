@@ -48,7 +48,7 @@ A URL do Pages acompanha o nome (`/portifoliov1/` → `/novonome/`). Nesse caso 
 ### Imagens
 
 - As artes dos projetos estão em **WebP** (`assets/img/*.webp`) com uma variante de 800 px (`*-800.webp`). O total caiu de ~4,4 MB (PNG) para ~200 KB.
-- Os `.png` originais continuam na pasta como fonte, mas não são mais referenciados pela página. Se for editar uma arte, salve o PNG, gere novamente o WebP e mantenha as duas variantes.
+- Os PNGs originais dos projetos foram removidos da pasta. Ao trocar uma arte, gere as duas variantes WebP (grande e 800 px).
 - `assets/img/og-image.png` é a imagem de compartilhamento (1200×630). Ela precisa continuar existindo nesse caminho.
 
 ### Visual
