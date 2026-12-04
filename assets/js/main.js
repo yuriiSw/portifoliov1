@@ -1,4 +1,5 @@
 import { loadContent, renderPortfolio } from './render.js';
+import { setupHeroViz } from './hero-viz.js';
 
 function setupMenu() {
   const button = document.querySelector('[data-menu-button]');
@@ -330,6 +331,7 @@ async function init() {
     mountScrollProgress,
     setupMenu,
     setupReveal,
+    setupHeroViz,
     setupHeroParallax,
     setupActiveNavigation,
     setupNavIndicator,

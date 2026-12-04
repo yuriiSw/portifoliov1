@@ -51,6 +51,11 @@ A URL do Pages acompanha o nome (`/portifoliov1/` → `/novonome/`). Nesse caso 
 - Os `.png` originais continuam na pasta como fonte, mas não são mais referenciados pela página. Se for editar uma arte, salve o PNG, gere novamente o WebP e mantenha as duas variantes.
 - `assets/img/og-image.png` é a imagem de compartilhamento (1200×630). Ela precisa continuar existindo nesse caminho.
 
+### Visual
+
+- A fonte **Archivo** é servida pelo próprio repositório (`assets/fonts/`, licença OFL), sem chamada a serviços externos.
+- O gráfico do topo (`assets/js/hero-viz.js`) é ilustrativo. As alturas das colunas ficam na constante `COLUMNS`. Com “reduzir movimento” ativado no sistema, ele aparece já organizado.
+
 ## Currículo em PDF a partir da página
 
 O site tem folha de estilo de impressão: **Ctrl+P → Salvar como PDF** gera um currículo limpo, sem menu, sem imagens e com a história completa já aberta. Serve como solução provisória enquanto o PDF oficial não existe.

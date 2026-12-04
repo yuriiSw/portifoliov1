@@ -239,6 +239,23 @@ function createButton(data, modifier) {
   return configureLink(element('a', { className: `button ${modifier}`, text: data.label }), data.url);
 }
 
+function createHeroViz() {
+  const figure = element('figure', { className: 'hero__viz', attributes: { 'data-reveal': '' } });
+  const canvas = element('canvas', {
+    attributes: {
+      'data-hero-viz': '',
+      role: 'img',
+      'aria-label': 'Ilustração: pontos soltos se organizam em um gráfico de colunas crescente'
+    }
+  });
+  const caption = element('figcaption');
+  const key = element('span', { className: 'hero__viz-key' });
+  key.append(element('span', { text: 'Solto' }), element('span', { text: 'Resolvido' }));
+  caption.append(key, element('span', { text: 'Passe o cursor ou toque para bagunçar' }));
+  figure.append(canvas, caption);
+  return figure;
+}
+
 function renderHero(hero, person) {
   const section = query(SELECTORS.hero);
   const content = query(SELECTORS.heroContent);
@@ -296,13 +313,22 @@ function renderHero(hero, person) {
     stats.append(group);
   });
 
-  const nodes = [];
-  if (person?.availability) nodes.push(status);
-  nodes.push(eyebrow, heading, subheadline, actions);
+  const top = element('div', { className: 'hero__top' });
+  if (person?.availability) top.append(status);
+  top.append(eyebrow);
+
+  const intro = element('div');
+  intro.append(subheadline, actions);
+  const viz = createHeroViz();
+  const body = element('div', { className: 'hero__body' });
+  body.append(intro, viz);
+
+  const nodes = [top, heading, body];
   if (stats.childElementCount) nodes.push(stats);
 
   // Cascata de entrada por elemento, em vez de depender da posição no DOM.
-  nodes.forEach((node, index) => node.style.setProperty('--reveal-delay', `${80 + index * 110}ms`));
+  [status, eyebrow, heading, subheadline, actions, viz, stats]
+    .forEach((node, index) => node.style.setProperty('--reveal-delay', `${60 + index * 70}ms`));
 
   content.replaceChildren(...nodes);
   section.hidden = false;
@@ -513,8 +539,9 @@ function renderAbout(about, person) {
   (about.skillGroups ?? []).forEach((group, index) => {
     const wrapper = element('div', { className: 'skill-group', attributes: { 'data-reveal': '' } });
     wrapper.style.setProperty('--reveal-delay', `${index * 60}ms`);
-    const items = element('div', { className: 'skill-group__items' });
-    group.items.forEach((item) => items.append(element('span', { className: 'skill-pill', text: item })));
+    const stacked = group.items.some((item) => item.length > 30);
+    const items = element('ul', { className: `skill-group__items${stacked ? ' skill-group__items--stacked' : ''}` });
+    group.items.forEach((item) => items.append(element('li', { text: item })));
     wrapper.append(element('h3', { text: group.title }), items);
     groups.append(wrapper);
   });
