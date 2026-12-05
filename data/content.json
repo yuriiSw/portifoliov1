@@ -196,6 +196,10 @@
         ]
       },
       {
+        "title": "Interesses",
+        "items": ["Automação de processos de TI com IA (estudo pessoal)"]
+      },
+      {
         "title": "Idiomas",
         "items": ["Português — fluente/nativo", "Inglês — intermediário (B1)"]
       },
@@ -221,14 +225,14 @@
       "role": "Técnico de Suporte Júnior I",
       "company": "Randstad Brasil · Mercado Livre",
       "period": "setembro de 2026 — novembro de 2026",
-      "description": "Suporte N1 e Field Service no time de Internal Systems Shipping (SSP52). Atendi notebooks, coletores TC22, leitores 2D, RFID e impressoras Zebra, com Jira Service Management, Active Directory, Google Workspace, UCS e MDM. Também cuidei do onboarding e do inventário de ativos de TI e criei automações para a gestão desses ativos.",
+      "description": "Suporte N1 e Field Service no time de Internal Systems Shipping (SSP52). Atendi notebooks, coletores TC22, leitores 2D, RFID e impressoras Zebra, com Jira Service Management, Active Directory, Google Workspace, UCS e MDM. Também cuidei do onboarding e do inventário de ativos de TI e criei automações para a gestão desses ativos. Dava suporte também ao staff administrativo, com troubleshooting e gestão de contas no Active Directory e no Google Workspace (ativação, desbloqueio e configuração de novos colaboradores), além de atender desktops. O inventário de ativos era feito em planilhas, com local, colaborador vinculado e situação de cada equipamento.",
       "url": ""
     },
     {
       "role": "Estagiário de TI",
       "company": "Fundação Procon-SP",
       "period": "junho de 2025 — dezembro de 2025",
-      "description": "Suporte N1/N2 presencial: instalação de aplicações, troubleshooting de redes, Wi-Fi e impressoras, manutenção de hardware e configuração no domínio. Também atuei com suporte remoto (AnyDesk, TeamViewer e Assistência Rápida), documentação técnica e orientação de usuários. Participei da renovação de cerca de 500 kits de equipamentos e da automação de uma base com mais de 50 mil registros do programa Não Se Cale.",
+      "description": "Suporte N1/N2 presencial: instalação de aplicações, troubleshooting de redes, Wi-Fi e impressoras, manutenção de hardware, contas de usuários no Active Directory e configuração no domínio, além de suporte ao Microsoft Office 365. Também atuei com suporte remoto (AnyDesk, TeamViewer e Assistência Rápida), documentação técnica e orientação de usuários. Participei da renovação de cerca de 500 kits de equipamentos e da automação, com planilhas e gráficos, de uma base com mais de 50 mil registros do programa Não Se Cale, um curso para mulheres em situação de vulnerabilidade.",
       "url": ""
     },
     {
