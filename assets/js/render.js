@@ -562,7 +562,13 @@ function createExperienceItem(item, index) {
   }
   identity.append(company, element('p', { className: 'timeline__period', text: item.period }));
 
-  entry.append(identity, element('p', { className: 'timeline__description', text: item.description }));
+  // Uma frase por tópico: descrições longas ficam fáceis de escanear.
+  const description = element('ul', { className: 'timeline__description' });
+  item.description
+    .split(/(?<=\.)\s+(?=\p{Lu})/u)
+    .forEach((sentence) => description.append(element('li', { text: sentence })));
+
+  entry.append(identity, description);
   return entry;
 }
 
@@ -588,7 +594,12 @@ function renderContact(contact, person) {
     socials.append(link);
   });
 
-  content.replaceChildren(heading, text, email, socials);
+  const reach = element('div', { className: 'contact__reach' });
+  reach.append(email, socials);
+  const body = element('div', { className: 'contact__body' });
+  body.append(text, reach);
+
+  content.replaceChildren(heading, body);
   section.hidden = false;
 }
 

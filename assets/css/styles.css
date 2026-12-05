@@ -1495,8 +1495,30 @@ body.menu-open {
 }
 
 .timeline__description {
-  padding-top: 2px;
-  line-height: 1.65;
+  display: grid;
+  align-content: start;
+  gap: 12px;
+  max-width: 66ch;
+  padding: 2px 0 0;
+  line-height: 1.6;
+  list-style: none;
+}
+
+.timeline__description li {
+  position: relative;
+  padding-left: 20px;
+}
+
+.timeline__description li::before {
+  position: absolute;
+  top: 0.62em;
+  left: 0;
+  width: 5px;
+  height: 5px;
+  border-radius: 1px;
+  background: var(--accent);
+  opacity: 0.75;
+  content: "";
 }
 
 .timeline__company a {
@@ -1540,19 +1562,28 @@ body.menu-open {
   line-height: 0.98;
 }
 
+.contact__body {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  align-items: start;
+  gap: 40px clamp(32px, 6vw, 88px);
+  padding-top: clamp(28px, 4vw, 44px);
+  border-top: 1px solid var(--border-strong);
+}
+
 .contact__text {
   max-width: 56ch;
-  margin-bottom: 48px;
+  margin: 0;
   color: var(--text-dim);
 }
 
 .contact__email {
   display: inline-block;
   max-width: 100%;
-  margin-bottom: 44px;
+  margin-bottom: 36px;
   overflow-wrap: anywhere;
   color: var(--text);
-  font-size: clamp(1.25rem, 3.8vw, 2.75rem);
+  font-size: clamp(1.25rem, 2.9vw, 2.25rem);
   font-weight: 500;
   font-stretch: 110%;
   letter-spacing: -0.04em;
@@ -1683,6 +1714,14 @@ body.menu-open {
     gap: 40px;
   }
 
+  .contact__body {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .scroll-cue {
+    display: none;
+  }
+
   .project-card--featured {
     display: flex;
   }
@@ -1690,6 +1729,43 @@ body.menu-open {
   .project-card--featured .project-card__media {
     min-height: 0;
     aspect-ratio: 16 / 9;
+  }
+}
+
+/* Notebooks baixos (ex.: 1366×768): o topo precisa caber com os números */
+@media (min-width: 1001px) and (max-height: 860px) {
+  .hero__inner {
+    padding-top: calc(var(--header-h) + 24px);
+    padding-bottom: 28px;
+  }
+
+  .hero__top {
+    margin-bottom: 18px;
+  }
+
+  .hero h1 {
+    margin-bottom: 24px;
+    font-size: clamp(2.4rem, min(6.1vw, 9.2vh), 5rem);
+  }
+
+  .hero__subheadline {
+    margin-bottom: 22px;
+  }
+
+  .hero__viz canvas {
+    height: clamp(140px, 25vh, 215px);
+  }
+
+  .hero__stats {
+    margin-top: 24px;
+  }
+
+  .hero__stat {
+    padding-top: 16px;
+  }
+
+  .scroll-cue {
+    display: none;
   }
 }
 
@@ -2180,6 +2256,17 @@ html.is-scrolled .site-header {
 
   .skill-group__items {
     color: #222;
+  }
+
+  .contact__body {
+    display: block;
+    border: 0;
+    padding: 0;
+  }
+
+  .timeline__description {
+    max-width: none;
+    gap: 3px;
   }
 
   .project-card--featured {

@@ -22,6 +22,11 @@ function setupMenu() {
     }
   };
 
+  // Ao alargar a tela o botão some; o menu não pode ficar preso aberto.
+  window.matchMedia('(min-width: 1001px)').addEventListener('change', (event) => {
+    if (event.matches) setOpen(false, false);
+  });
+
   button.addEventListener('click', () => setOpen(button.getAttribute('aria-expanded') !== 'true'));
 
   menu.addEventListener('click', (event) => {
