@@ -1,5 +1,6 @@
 import { loadContent, renderPortfolio } from './render.js';
 import { setupHeroViz } from './hero-viz.js';
+import { setupOrganicBackground } from './organic-bg.js';
 
 function setupMenu() {
   const button = document.querySelector('[data-menu-button]');
@@ -194,6 +195,19 @@ function mountScrollProgress() {
   document.body.prepend(bar);
 }
 
+function mountBackToTop() {
+  const link = document.createElement('a');
+  link.className = 'back-to-top';
+  link.href = '#top';
+  link.setAttribute('aria-label', 'Voltar ao topo');
+  link.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M12 19V5M5 12l7-7 7 7"/></svg>';
+  document.body.append(link);
+
+  const sync = () => link.classList.toggle('is-visible', window.scrollY > 640);
+  sync();
+  window.addEventListener('scroll', sync, { passive: true });
+}
+
 function setupScrollState() {
   const root = document.documentElement;
   const sync = () => root.classList.toggle('is-scrolled', window.scrollY > 24);
@@ -329,6 +343,8 @@ async function init() {
 
   [
     mountScrollProgress,
+    mountBackToTop,
+    setupOrganicBackground,
     setupMenu,
     setupReveal,
     setupHeroViz,

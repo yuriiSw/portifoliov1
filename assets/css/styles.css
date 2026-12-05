@@ -2250,3 +2250,203 @@ html.is-scrolled .site-header {
   }
 }
 
+/* 18. Aprimoramentos visuais — profundidade, cor e micro-interações */
+/* 18.1 Destaque em gradiente na manchete do hero */
+.text-gradient {
+  color: #bfe0ff;
+}
+
+@supports ((-webkit-background-clip: text) or (background-clip: text)) {
+  .text-gradient {
+    background: linear-gradient(94deg, #ffffff 4%, #cfe6ff 46%, var(--accent) 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+    -webkit-text-fill-color: transparent;
+  }
+}
+
+/* 18.2 Rótulo (kicker) acima dos títulos de seção */
+.section-kicker {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  margin: 0 0 16px;
+  color: var(--accent);
+  font-size: 0.8125rem;
+  font-weight: 600;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+}
+
+.section-kicker::before {
+  width: 22px;
+  height: 1px;
+  background: currentColor;
+  content: "";
+}
+
+/* 18.3 Brilhos de ambiente — um toque de cor sem roubar o foco */
+.hero {
+  background: radial-gradient(52vw 52vw at 10% 86%, rgba(255, 176, 64, 0.07), transparent 62%);
+}
+
+.projects::before,
+.about::before {
+  position: absolute;
+  border-radius: 50%;
+  content: "";
+  pointer-events: none;
+  filter: blur(120px);
+}
+
+.projects .container,
+.about .container {
+  position: relative;
+}
+
+.projects::before {
+  top: 6%;
+  right: -14%;
+  width: 54vw;
+  aspect-ratio: 1;
+  background: radial-gradient(circle, rgba(41, 151, 255, 0.11), transparent 66%);
+}
+
+.about::before {
+  bottom: -8%;
+  left: -18%;
+  width: 48vw;
+  aspect-ratio: 1;
+  background: radial-gradient(circle, rgba(255, 176, 64, 0.08), transparent 66%);
+}
+
+/* 18.4 O cartão em destaque ganha um fio de luz no topo */
+.project-card--featured::before {
+  position: absolute;
+  z-index: 3;
+  top: 0;
+  right: 0;
+  left: 0;
+  height: 2px;
+  background: linear-gradient(90deg, transparent, var(--accent) 28%, #8cc6ff 50%, transparent 72%);
+  opacity: 0.55;
+  content: "";
+}
+
+/* 18.5 Vinheta sutil na base das artes dos projetos */
+.project-card__media::after {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, transparent 58%, rgba(0, 0, 0, 0.42) 100%);
+  content: "";
+  pointer-events: none;
+}
+
+/* 18.6 Ícone da rede social acende no hover */
+.social-link svg:first-child {
+  transition: color 0.25s ease;
+}
+
+.social-link:hover svg:first-child {
+  color: var(--accent);
+}
+
+/* 18.7 O CTA da navegação ganha um halo suave no hover */
+.nav__cta:hover {
+  box-shadow: 0 12px 32px -14px rgba(255, 255, 255, 0.45);
+}
+
+/* 18.8 Botão flutuante de voltar ao topo */
+.back-to-top {
+  position: fixed;
+  z-index: 55;
+  right: 20px;
+  bottom: 20px;
+  display: grid;
+  place-items: center;
+  width: 46px;
+  height: 46px;
+  border: 1px solid var(--border-strong);
+  border-radius: 50%;
+  background: rgba(10, 12, 18, 0.7);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  color: var(--text);
+  opacity: 0;
+  transform: translateY(14px);
+  pointer-events: none;
+  transition:
+    opacity 0.35s var(--ease),
+    transform 0.35s var(--ease),
+    background 0.3s ease,
+    border-color 0.3s ease;
+}
+
+.back-to-top.is-visible {
+  opacity: 1;
+  transform: none;
+  pointer-events: auto;
+}
+
+.back-to-top:hover {
+  border-color: rgba(255, 255, 255, 0.34);
+  background: rgba(255, 255, 255, 0.08);
+}
+
+.back-to-top svg {
+  width: 18px;
+  height: 18px;
+}
+
+/* 18.9 Fundo orgânico fixo (metaballs) atrás de todo o site */
+.organic-bg {
+  position: fixed;
+  z-index: 0;
+  inset: 0;
+  width: 100vw;
+  height: 100vh;
+  pointer-events: none;
+}
+
+/* 18.10 A mão substitui o cursor sobre o gráfico do hero */
+@media (pointer: fine) {
+  .hero__viz canvas {
+    cursor: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .back-to-top {
+    transition: none;
+  }
+}
+
+/* Impressão: gradiente volta a ser texto legível e os enfeites somem */
+@media print {
+  .text-gradient {
+    background: none !important;
+    -webkit-text-fill-color: initial;
+    color: inherit !important;
+  }
+
+  .section-kicker {
+    margin-bottom: 6px;
+    font-size: 8pt;
+    letter-spacing: 0.06em;
+  }
+
+  .hero {
+    background: none;
+  }
+
+  .back-to-top,
+  .organic-bg,
+  .projects::before,
+  .about::before,
+  .project-card--featured::before,
+  .project-card__media::after {
+    display: none !important;
+  }
+}
+

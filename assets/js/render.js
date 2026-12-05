@@ -249,7 +249,7 @@ function createHeroViz() {
   const caption = element('figcaption');
   const key = element('span', { className: 'hero__viz-key' });
   key.append(element('span', { text: 'Solto' }), element('span', { text: 'Resolvido' }));
-  caption.append(key, element('span', { text: 'Passe o cursor ou toque para bagunçar' }));
+  caption.append(key, element('span', { text: 'Passe a mão para pegar os quadradinhos soltos' }));
   figure.append(canvas, caption);
   return figure;
 }
@@ -275,9 +275,16 @@ function renderHero(hero, person) {
   const eyebrow = element('p', { className: 'hero__eyebrow', text: hero.eyebrow, attributes: { 'data-reveal': '' } });
   const heading = element('h1', { attributes: { id: 'hero-title', 'data-reveal': '' } });
 
-  hero.headline.split('\n').forEach((line, index, lines) => {
-    heading.append(document.createTextNode(line));
-    if (index < lines.length - 1) heading.append(element('br'));
+  const headlineLines = hero.headline.split('\n');
+  headlineLines.forEach((line, index) => {
+    if (index === headlineLines.length - 1) {
+      const accent = element('span', { className: 'text-gradient' });
+      accent.textContent = line;
+      heading.append(accent);
+    } else {
+      heading.append(document.createTextNode(line));
+    }
+    if (index < headlineLines.length - 1) heading.append(element('br'));
   });
 
   const subheadline = element('p', {
@@ -512,6 +519,9 @@ function renderAbout(about, person) {
     media.hidden = true;
   }
 
+  const kicker = about.kicker
+    ? element('p', { className: 'section-kicker', text: about.kicker, attributes: { 'data-reveal': '' } })
+    : null;
   const heading = element('h2', { text: about.heading, attributes: { id: 'about-heading', 'data-reveal': '' } });
   const copy = element('div', { className: 'about__copy', attributes: { 'data-reveal': '' } });
 
@@ -544,7 +554,9 @@ function renderAbout(about, person) {
     groups.append(wrapper);
   });
 
-  content.replaceChildren(heading, copy, groups);
+  const aboutNodes = [heading, copy, groups];
+  if (kicker) aboutNodes.unshift(kicker);
+  content.replaceChildren(...aboutNodes);
   section.hidden = false;
 }
 
@@ -577,6 +589,9 @@ function renderContact(contact, person) {
   if (!contact?.email) return;
   const section = query(SELECTORS.contactSection);
   const content = query(SELECTORS.contactContent);
+  const kicker = contact.kicker
+    ? element('p', { className: 'section-kicker', text: contact.kicker, attributes: { 'data-reveal': '' } })
+    : null;
   const heading = element('h2', { text: contact.heading, attributes: { id: 'contact-heading', 'data-reveal': '' } });
   const text = element('p', { className: 'contact__text', text: contact.text, attributes: { 'data-reveal': '' } });
   const email = configureLink(element('a', { className: 'contact__email', text: contact.email, attributes: { 'data-reveal': '' } }), `mailto:${contact.email}`);
@@ -588,7 +603,9 @@ function renderContact(contact, person) {
     socials.append(link);
   });
 
-  content.replaceChildren(heading, text, email, socials);
+  const contactNodes = [heading, text, email, socials];
+  if (kicker) contactNodes.unshift(kicker);
+  content.replaceChildren(...contactNodes);
   section.hidden = false;
 }
 

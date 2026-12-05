@@ -1,5 +1,6 @@
 /* Gráfico do hero: registros soltos (âmbar) se organizam em colunas (azul).
-   O cursor bagunça o que estiver por perto e tudo volta para o lugar.
+   Uma mão 2D acompanha o cursor e "pega" os quadradinhos próximos; ao se afastar,
+   eles voltam ao lugar. Em telas de toque (sem mão), o toque empurra os pontos.
    É ilustrativo: não representa dados reais, por isso não tem eixos nem valores. */
 
 const COLUMNS = [3, 4, 3, 5, 6, 5, 7, 8, 7, 9, 10, 9, 11, 13];
@@ -7,8 +8,60 @@ const ROWS = Math.max(...COLUMNS);
 const LOOSE = [255, 176, 64];
 const SORTED = [41, 151, 255];
 const PEAK = [178, 217, 255];
+const GRAB_RADIUS = 58;
 
 const mix = (from, to, t) => from.map((value, i) => Math.round(value + (to[i] - value) * t));
+
+function roundRectPath(ctx, x, y, w, h, r) {
+  ctx.beginPath();
+  if (ctx.roundRect) ctx.roundRect(x, y, w, h, r);
+  else ctx.rect(x, y, w, h);
+}
+
+/* Mão 2D estilizada, desenhada proceduralmente. A origem é a ponta dos dedos:
+   é ali que os quadradinhos se agarram. O `grip` (0..1) fecha os dedos. */
+function drawHand(ctx, p, t, grip) {
+  const s = 52;
+  ctx.save();
+  ctx.translate(p.x, p.y);
+
+  const bob = Math.sin(t * 1.5) * 1.4;
+  const tilt = -0.06 + Math.sin(t * 0.8) * 0.04 - grip * 0.12;
+  ctx.rotate(tilt);
+  ctx.translate(0, bob);
+
+  // Dedos finos e bem separados: sem brilho difuso, para a silhueta não virar um borrão.
+  const fingerW = s * 0.14;
+  const gap = s * 0.07;
+  const step = fingerW + gap;
+  const fingerH = s * 0.56 * (1 - grip * 0.22);
+  const fingerXs = [-1.5, -0.5, 0.5, 1.5].map((v) => v * step);
+  const palmW = s * 1.02;
+  const palmH = s * 0.56;
+  const palmTop = fingerH - s * 0.08;
+
+  // Ao segurar, a mão ganha um leve tom âmbar (eco do "solto → resolvido").
+  ctx.fillStyle = grip > 0.4
+    ? 'rgba(255, 224, 178, 0.96)'
+    : 'rgba(242, 246, 252, 0.96)';
+
+  fingerXs.forEach((fx) => {
+    roundRectPath(ctx, fx - fingerW / 2, 0, fingerW, fingerH + fingerW / 2, fingerW / 2);
+    ctx.fill();
+  });
+
+  ctx.save();
+  ctx.translate(-palmW / 2 - fingerW * 0.1, palmTop + s * 0.14);
+  ctx.rotate(0.6);
+  roundRectPath(ctx, -fingerW / 2, -s * 0.22, fingerW, s * 0.48, fingerW / 2);
+  ctx.fill();
+  ctx.restore();
+
+  roundRectPath(ctx, -palmW / 2, palmTop, palmW, palmH, s * 0.24);
+  ctx.fill();
+
+  ctx.restore();
+}
 
 export function setupHeroViz() {
   const canvas = document.querySelector('[data-hero-viz]');
@@ -16,6 +69,8 @@ export function setupHeroViz() {
   if (!canvas || !context) return;
 
   const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const finePointer = window.matchMedia('(pointer: fine)').matches;
+
   const dots = COLUMNS.flatMap((height, column) => Array.from({ length: height }, (_, row) => ({
     column,
     row,
@@ -23,6 +78,8 @@ export function setupHeroViz() {
     seedX: Math.random(),
     seedY: Math.random(),
     delay: 450 + column * 85 + row * 18 + Math.random() * 160,
+    gx: (Math.random() - 0.5) * 26,
+    gy: (Math.random() - 0.5) * 26,
     x: 0,
     y: 0,
     vx: 0,
@@ -38,6 +95,7 @@ export function setupHeroViz() {
   let startedAt = null;
   let seen = !('IntersectionObserver' in window);
   let pointer = null;
+  let time = 0;
 
   const layout = () => {
     const box = canvas.getBoundingClientRect();
@@ -72,6 +130,16 @@ export function setupHeroViz() {
   const draw = () => {
     context.clearRect(0, 0, width, height);
 
+    if (finePointer && pointer) {
+      let held = 0;
+      dots.forEach((dot) => {
+        const dx = dot.x + size / 2 - pointer.x;
+        const dy = dot.y + size / 2 - pointer.y;
+        if (dx * dx + dy * dy < GRAB_RADIUS * GRAB_RADIUS) held += 1;
+      });
+      drawHand(context, pointer, time, Math.min(1, held / 6));
+    }
+
     dots.forEach((dot) => {
       const distance = Math.hypot(dot.tx - dot.x, dot.ty - dot.y);
       const order = 1 - Math.min(distance / 60, 1);
@@ -89,6 +157,7 @@ export function setupHeroViz() {
   const tick = (now) => {
     frame = 0;
     startedAt ??= now;
+    time = now;
     let moving = false;
 
     dots.forEach((dot) => {
@@ -101,11 +170,19 @@ export function setupHeroViz() {
       dot.vy = (dot.vy + (dot.ty - dot.y) * 0.045) * 0.8;
 
       if (pointer) {
-        const dx = dot.x + size / 2 - pointer.x;
-        const dy = dot.y + size / 2 - pointer.y;
+        const cx = dot.x + size / 2;
+        const cy = dot.y + size / 2;
+        const dx = cx - pointer.x;
+        const dy = cy - pointer.y;
         const distance = Math.hypot(dx, dy) || 1;
-        if (distance < 64) {
-          const force = (1 - distance / 64) * 4.2;
+
+        if (finePointer && distance < GRAB_RADIUS) {
+          const gx = pointer.x + dot.gx;
+          const gy = pointer.y + dot.gy;
+          dot.vx = (dot.vx + (gx - cx) * 0.17) * 0.62;
+          dot.vy = (dot.vy + (gy - cy) * 0.17) * 0.62;
+        } else if (!finePointer && distance < 52) {
+          const force = (1 - distance / 52) * 3.4;
           dot.vx += (dx / distance) * force;
           dot.vy += (dy / distance) * force;
         }

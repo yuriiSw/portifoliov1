@@ -119,6 +119,7 @@
   ],
   "about": {
     "heading": "Como cheguei até aqui",
+    "kicker": "Sobre",
     "lead": [
       "Minha relação com a tecnologia começou antes de eu entender como ela funcionava. Começou com uma chave de fenda.",
       "Eu abria aparelhos para descobrir o que havia dentro e, depois, tentava montá-los de volta. Celulares da família, computadores antigos e equipamentos que haviam parado de funcionar viravam objeto de investigação. Eu não queria apenas consertá-los. Queria entender o que tinha acontecido."
@@ -241,6 +242,7 @@
   ],
   "contact": {
     "heading": "Vamos conversar.",
+    "kicker": "Contato",
     "text": "Estou aberto a posições de Analista de Suporte Júnior, Técnico de Suporte, Service Desk N1, Field Service e Analista de Infraestrutura Júnior. Também tenho interesse em oportunidades de Analista de Dados Júnior e Desenvolvedor Backend Júnior. Disponibilidade para trabalho presencial, híbrido ou remoto no ABC Paulista e em São Paulo capital.",
     "email": "yuriwoycick@gmail.com"
   },
