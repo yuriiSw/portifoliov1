@@ -5,7 +5,7 @@
     "url": "https://yuriisw.github.io/portifoliov1/",
     "ogImage": "./assets/img/og-image.png",
     "locale": "pt-BR",
-    "themeColor": "#000000",
+    "themeColors": { "dark": "#010409", "light": "#f6f8fb" },
     "keywords": [
       "suporte técnico",
       "service desk",
@@ -67,6 +67,10 @@
     "Git",
     "LGPD"
   ],
+  "sections": {
+    "projects": { "kicker": "Portfólio", "heading": "Projetos selecionados" },
+    "experience": { "kicker": "Trajetória", "heading": "Experiência" }
+  },
   "projects": [
     {
       "title": "Alerta Med",
@@ -118,6 +122,7 @@
     }
   ],
   "about": {
+    "kicker": "Sobre",
     "heading": "Como cheguei até aqui",
     "lead": [
       "Minha relação com a tecnologia começou antes de eu entender como ela funcionava. Começou com uma chave de fenda.",
@@ -246,6 +251,7 @@
     }
   ],
   "contact": {
+    "kicker": "Contato",
     "heading": "Vamos conversar.",
     "text": "Estou aberto a posições de Analista de Suporte Júnior, Técnico de Suporte, Service Desk N1, Field Service e Analista de Infraestrutura Júnior. Também tenho interesse em oportunidades de Analista de Dados Júnior e Desenvolvedor Backend Júnior. Disponibilidade para trabalho presencial, híbrido ou remoto no ABC Paulista e em São Paulo capital.",
     "email": "yuriwoycick@gmail.com"
