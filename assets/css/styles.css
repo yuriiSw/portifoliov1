@@ -764,6 +764,8 @@ html.is-scrolled .nav__role {
   z-index: 50;
   inset: var(--header-h) 0 0;
   visibility: hidden;
+  overflow-y: auto;
+  -webkit-overflow-scrolling: touch;
   opacity: 0;
   background: linear-gradient(180deg, var(--bg), var(--bg-elev));
   transition: opacity 0.4s var(--ease), visibility 0.4s;
@@ -778,7 +780,8 @@ html.is-scrolled .nav__role {
   display: flex;
   flex-direction: column;
   align-items: flex-start;
-  justify-content: center;
+  justify-content: flex-start;
+  min-height: calc(100vh - var(--header-h));
   min-height: calc(100svh - var(--header-h));
   gap: clamp(32px, 6vh, 56px);
   padding-block: 48px;
@@ -789,9 +792,15 @@ html.is-scrolled .nav__role {
   flex-direction: column;
   align-items: flex-start;
   gap: clamp(14px, 2.6vh, 26px);
-  margin: 0;
+  margin: auto 0 0;
   padding: 0;
   list-style: none;
+}
+
+/* Com margens automáticas o grupo centraliza quando cabe e,
+   em telas baixas, o menu rola sem cortar o topo. */
+.mobile-menu__footer {
+  margin-bottom: auto;
 }
 
 .mobile-menu__list > .nav__item {
@@ -873,6 +882,7 @@ body.menu-open {
   position: relative;
   display: grid;
   align-items: center;
+  min-height: 100vh;
   min-height: 100svh;
   overflow: clip;
   isolation: isolate;
@@ -883,6 +893,7 @@ body.menu-open {
   z-index: 2;
   display: flex;
   align-items: center;
+  min-height: 100vh;
   min-height: 100svh;
   padding-top: calc(var(--header-h) + 40px);
   padding-bottom: 80px;
@@ -2311,6 +2322,21 @@ body.menu-open {
   .social-link:hover {
     transform: none;
   }
+
+  /* Alvo de toque do PT | EN: área invisível que expande o botão
+     para ~40×42px sem mudar o visual do seletor. */
+  .lang-switch button::after {
+    position: absolute;
+    inset: -9px -4px;
+    content: "";
+  }
+
+  /* Bolinhas da galeria: área de toque mais alta sem invadir as vizinhas. */
+  .gallery__dot::after {
+    position: absolute;
+    inset: -11px 0;
+    content: "";
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -2502,6 +2528,7 @@ html.is-scrolled .site-header {
 .fallback {
   display: grid;
   align-items: center;
+  min-height: 100vh;
   min-height: 100svh;
   padding-block: clamp(104px, 14vh, 160px) 80px;
 }
@@ -2548,6 +2575,10 @@ html.is-scrolled .site-header {
   .hero__halo {
     filter: blur(46px);
     opacity: 0.8;
+  }
+
+  .contact::before {
+    filter: blur(80px);
   }
 
   .site-header {
