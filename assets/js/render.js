@@ -1,3 +1,5 @@
+import { ui } from './i18n.js';
+
 const SELECTORS = {
   notice: '[data-load-notice]',
   brand: '[data-brand]',
@@ -21,12 +23,15 @@ const SELECTORS = {
   footerContent: '[data-footer-content]'
 };
 
-const NAV_ITEMS = [
-  { label: 'Projetos', url: '#projetos' },
-  { label: 'Sobre', url: '#sobre' },
-  { label: 'Experiência', url: '#experiencia' },
-  { label: 'Contato', url: '#contato', cta: true }
-];
+function navItems() {
+  const labels = ui().nav;
+  return [
+    { label: labels.projects, url: '#projetos' },
+    { label: labels.about, url: '#sobre' },
+    { label: labels.experience, url: '#experiencia' },
+    { label: labels.contact, url: '#contato', cta: true }
+  ];
+}
 
 const ICONS = {
   github: '<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2a10 10 0 0 0-3.16 19.49c.5.09.68-.22.68-.48v-1.87c-2.78.6-3.37-1.18-3.37-1.18-.45-1.16-1.11-1.47-1.11-1.47-.91-.62.07-.61.07-.61 1 .07 1.53 1.03 1.53 1.03.9 1.53 2.35 1.09 2.92.83.09-.65.35-1.09.64-1.34-2.22-.25-4.55-1.11-4.55-4.94 0-1.09.39-1.98 1.03-2.68-.1-.25-.45-1.27.1-2.64 0 0 .84-.27 2.75 1.02A9.56 9.56 0 0 1 12 6.82c.85 0 1.7.12 2.5.34 1.9-1.29 2.74-1.02 2.74-1.02.55 1.37.2 2.39.1 2.64.64.7 1.03 1.59 1.03 2.68 0 3.84-2.34 4.68-4.57 4.93.36.31.68.92.68 1.85v2.77c0 .27.18.58.69.48A10 10 0 0 0 12 2Z"/></svg>',
@@ -95,7 +100,9 @@ function absoluteUrl(path, base) {
 }
 
 function renderMeta({ meta, person }) {
+  clearGeneratedMeta();
   document.documentElement.lang = meta.locale || 'pt-BR';
+  document.documentElement.dataset.lang = String(meta.locale).toLowerCase().startsWith('en') ? 'en' : 'pt';
   document.title = meta.siteTitle;
 
   setMeta('meta[name="description"]', meta.siteDescription);
@@ -122,7 +129,7 @@ function renderMeta({ meta, person }) {
   if (canonical && meta.url) canonical.href = meta.url;
 
   if (meta.keywords?.length) {
-    const keywords = element('meta', { attributes: { name: 'keywords', content: meta.keywords.join(', ') } });
+    const keywords = element('meta', { attributes: { name: 'keywords', content: meta.keywords.join(', '), 'data-generated': '' } });
     document.head.append(keywords);
   }
 
@@ -147,9 +154,14 @@ function renderMeta({ meta, person }) {
       }
     ]
   };
-  const script = element('script', { attributes: { type: 'application/ld+json' } });
+  const script = element('script', { attributes: { type: 'application/ld+json', 'data-generated': '' } });
   script.textContent = JSON.stringify(structuredData);
   document.head.append(script);
+}
+
+function clearGeneratedMeta() {
+  // Re-render por troca de idioma: remove o que a renderização anterior injetou.
+  document.querySelectorAll('meta[data-generated], script[data-generated]').forEach((node) => node.remove());
 }
 
 function createNavItem(item, extraClass = '') {
@@ -213,8 +225,8 @@ function renderNavigation({ person }) {
   const role = element('span', { className: 'nav__role', text: person.role });
   brand.replaceChildren(mark, name, role);
 
-  const items = [...NAV_ITEMS];
-  if (person.resumeUrl) items.push({ label: 'Currículo', url: person.resumeUrl, resume: true });
+  const items = navItems();
+  if (person.resumeUrl) items.push({ label: ui().resume, url: person.resumeUrl, resume: true });
 
   const desktop = query(SELECTORS.desktopLinks);
   const mobile = query(SELECTORS.mobileLinks);
@@ -231,7 +243,7 @@ function renderNavigation({ person }) {
   if (github) {
     const link = element('a', {
       className: 'nav__icon',
-      attributes: { 'aria-label': 'GitHub (abre em nova aba)', title: 'GitHub' }
+      attributes: { 'aria-label': ui().githubAria, title: 'GitHub' }
     });
     link.append(icon('github'));
     const iconItem = element('li', { className: 'nav__item' });
@@ -247,18 +259,19 @@ function createButton(data, modifier) {
 }
 
 function createHeroViz() {
+  const strings = ui().viz;
   const figure = element('figure', { className: 'hero__viz', attributes: { 'data-reveal': '' } });
   const canvas = element('canvas', {
     attributes: {
       'data-hero-viz': '',
       role: 'img',
-      'aria-label': 'Ilustração: pontos soltos se organizam em um gráfico de colunas crescente'
+      'aria-label': strings.aria
     }
   });
   const caption = element('figcaption');
   const key = element('span', { className: 'hero__viz-key' });
-  key.append(element('span', { text: 'Solto' }), element('span', { text: 'Resolvido' }));
-  caption.append(key, element('span', { text: 'Passe o cursor ou toque para bagunçar' }));
+  key.append(element('span', { text: strings.loose }), element('span', { text: strings.sorted }));
+  caption.append(key, element('span', { text: strings.hint }));
   figure.append(canvas, caption);
   return figure;
 }
@@ -356,7 +369,7 @@ function renderTech(items) {
 
 function createProjectLink(label, url, stretched = false) {
   const attributes = {};
-  if (isExternalUrl(url)) attributes['aria-label'] = `${label} (abre em nova aba)`;
+  if (isExternalUrl(url)) attributes['aria-label'] = `${label} (${ui().newTab})`;
 
   const link = element('a', {
     className: `project-card__link${stretched ? ' project-card__stretched-link' : ''}`,
@@ -426,13 +439,13 @@ function createProjectCard(project, index) {
   body.append(meta, element('h3', { text: project.title }));
   body.append(element('p', { className: 'project-card__summary', text: project.summary }));
 
-  const tags = element('ul', { className: 'project-card__tags', attributes: { 'aria-label': 'Tecnologias e temas' } });
+  const tags = element('ul', { className: 'project-card__tags', attributes: { 'aria-label': ui().tagsAria } });
   project.tags.forEach((tag) => tags.append(element('li', { className: 'project-card__tag', text: tag })));
   body.append(tags);
 
   const links = [];
-  if (project.liveUrl) links.push(createProjectLink('Ver site', project.liveUrl, true));
-  if (project.codeUrl) links.push(createProjectLink('Código', project.codeUrl, !project.liveUrl));
+  if (project.liveUrl) links.push(createProjectLink(ui().live, project.liveUrl, true));
+  if (project.codeUrl) links.push(createProjectLink(ui().code, project.codeUrl, !project.liveUrl));
   if (links.length) {
     const linksContainer = element('div', { className: 'project-card__links' });
     linksContainer.append(...links);
@@ -474,21 +487,23 @@ function renderGallery(items, media) {
     track.append(slide);
   });
 
+  const galleryStrings = ui().gallery;
+
   const prev = element('button', {
     className: 'gallery__btn gallery__btn--prev',
-    attributes: { type: 'button', 'aria-label': 'Foto anterior', 'data-gallery-prev': '' }
+    attributes: { type: 'button', 'aria-label': galleryStrings.prev, 'data-gallery-prev': '' }
   });
   prev.append(icon('chevronLeft'));
 
   const next = element('button', {
     className: 'gallery__btn gallery__btn--next',
-    attributes: { type: 'button', 'aria-label': 'Próxima foto', 'data-gallery-next': '' }
+    attributes: { type: 'button', 'aria-label': galleryStrings.next, 'data-gallery-next': '' }
   });
   next.append(icon('chevronRight'));
 
   const dots = element('div', {
     className: 'gallery__dots',
-    attributes: { role: 'group', 'aria-label': 'Escolher foto' }
+    attributes: { role: 'group', 'aria-label': galleryStrings.choose }
   });
 
   items.forEach((item, index) => {
@@ -496,7 +511,7 @@ function renderGallery(items, media) {
       className: `gallery__dot${index === 0 ? ' is-active' : ''}`,
       attributes: {
         type: 'button',
-        'aria-label': `Foto ${index + 1} de ${total}`,
+        'aria-label': galleryStrings.photo(index + 1, total),
         'aria-current': index === 0 ? 'true' : undefined,
         'data-gallery-dot': String(index)
       }
@@ -527,7 +542,7 @@ function renderAbout(about, person) {
     media.replaceChildren(element('img', {
       attributes: {
         src: person.avatar,
-        alt: `Retrato de ${person.name}`,
+        alt: ui().portrait(person.name),
         width: '1000',
         height: '1250',
         loading: 'lazy',
@@ -643,24 +658,27 @@ function renderFooter(footer) {
   const meta = element('div', { className: 'footer__meta' });
   if (footer.note) meta.append(element('span', { text: footer.note }));
   meta.append(element('span', { text: footer.credit.replaceAll('{ano}', year) }));
-  const top = element('a', { className: 'footer__top', text: 'Voltar ao topo ↑', attributes: { href: '#top' } });
+  const top = element('a', { className: 'footer__top', text: ui().backToTop, attributes: { href: '#top' } });
   content.replaceChildren(meta, top);
   section.hidden = false;
 }
 
-export async function loadContent() {
+export async function loadContent(file = 'content.json', { quiet = false } = {}) {
   const notice = query(SELECTORS.notice);
 
   try {
-    const response = await fetch('./data/content.json', { headers: { Accept: 'application/json' } });
+    const response = await fetch(`./data/${file}`, { headers: { Accept: 'application/json' } });
     if (!response.ok) throw new Error(`HTTP ${response.status}`);
     return await response.json();
   } catch (error) {
-    const localHint = window.location.protocol === 'file:'
-      ? 'Abra o site por um servidor local para carregar data/content.json.'
-      : 'Não foi possível carregar o conteúdo do portfólio.';
-    notice.textContent = localHint;
-    notice.hidden = false;
+    // A versão em inglês é opcional: só o conteúdo principal gera aviso.
+    if (!quiet) {
+      const localHint = window.location.protocol === 'file:'
+        ? ui().loadFileHint
+        : ui().loadFailed;
+      notice.textContent = localHint;
+      notice.hidden = false;
+    }
     console.error('Content loading failed:', error);
     return null;
   }

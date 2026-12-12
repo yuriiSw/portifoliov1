@@ -622,6 +622,60 @@ html.is-scrolled .nav__role {
   background: var(--surface-hover);
 }
 
+/* Seletor de idioma: cápsula deslizante PT | EN */
+.lang-switch {
+  position: relative;
+  display: inline-flex;
+  flex: none;
+  padding: 3px;
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  background: var(--surface);
+}
+
+.lang-switch::before {
+  position: absolute;
+  top: 3px;
+  left: 3px;
+  width: calc(50% - 3px);
+  height: calc(100% - 6px);
+  border-radius: 999px;
+  background: var(--solid);
+  box-shadow: var(--shadow-card);
+  content: "";
+  transform: translateX(0);
+  transition: transform 0.45s var(--ease);
+}
+
+:root[data-lang="en"] .lang-switch::before {
+  transform: translateX(100%);
+}
+
+.lang-switch button {
+  position: relative;
+  z-index: 1;
+  width: 38px;
+  height: 28px;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--text-dim);
+  font-size: 0.6875rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  line-height: 1;
+  cursor: pointer;
+  transition: color 0.3s ease;
+}
+
+.lang-switch button[aria-pressed="true"] {
+  color: var(--on-solid);
+}
+
+.lang-switch button:hover:not([aria-pressed="true"]) {
+  color: var(--text);
+}
+
 /* Botão de tema: sol e lua que trocam de lugar como o dia e a noite */
 .theme-toggle {
   position: relative;
@@ -2210,7 +2264,13 @@ body.menu-open {
 
 @media (max-width: 480px) {
   .nav__name {
-    max-width: 38vw;
+    max-width: 34vw;
+  }
+
+  .lang-switch button {
+    width: 32px;
+    height: 24px;
+    font-size: 0.625rem;
   }
 
   .hero__actions {
@@ -2236,6 +2296,13 @@ body.menu-open {
 
   .social-link {
     justify-content: space-between;
+  }
+}
+
+/* Telas muito estreitas: com PT|EN + tema + menu, só cabe a marca (YW). */
+@media (max-width: 360px) {
+  .nav__name {
+    display: none;
   }
 }
 
@@ -2523,6 +2590,7 @@ html.is-scrolled .site-header {
   .load-notice,
   .skip-link,
   .theme-toggle,
+  .lang-switch,
   .hero__halo,
   .hero::before,
   .hero::after,

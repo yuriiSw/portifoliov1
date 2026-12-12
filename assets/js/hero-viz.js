@@ -18,6 +18,12 @@ let PEAK = readColor('--viz-peak', [178, 217, 255]);
 
 const mix = (from, to, t) => from.map((value, i) => Math.round(value + (to[i] - value) * t));
 
+/* Estado compartilhado entre montagens: a troca de idioma recria o canvas
+   e o setup roda de novo — os listeners antigos precisam sair de cena. */
+let previousThemeListener = null;
+let activeResizeObserver = null;
+let resizeFallbackBound = false;
+
 export function setupHeroViz() {
   const canvas = document.querySelector('[data-hero-viz]');
   const context = canvas?.getContext('2d');
@@ -159,17 +165,26 @@ export function setupHeroViz() {
     wake();
   };
 
-  if ('ResizeObserver' in window) new ResizeObserver(refresh).observe(canvas);
-  else window.addEventListener('resize', refresh, { passive: true });
-  refresh();
-
   // Tema trocado: relê os tokens e repinta com as novas cores.
-  window.addEventListener('themechange', () => {
+  previousThemeListener?.();
+  const onThemeChange = () => {
     LOOSE = readColor('--viz-loose', LOOSE);
     SORTED = readColor('--viz-sorted', SORTED);
     PEAK = readColor('--viz-peak', PEAK);
     refresh();
-  });
+  };
+  window.addEventListener('themechange', onThemeChange);
+  previousThemeListener = () => window.removeEventListener('themechange', onThemeChange);
+
+  activeResizeObserver?.disconnect();
+  if ('ResizeObserver' in window) {
+    activeResizeObserver = new ResizeObserver(refresh);
+    activeResizeObserver.observe(canvas);
+  } else if (!resizeFallbackBound) {
+    resizeFallbackBound = true;
+    window.addEventListener('resize', refresh, { passive: true });
+  }
+  refresh();
 
   // A montagem só começa quando o gráfico aparece (no celular ele fica abaixo da dobra).
   if (!seen) {

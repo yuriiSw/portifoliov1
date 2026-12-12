@@ -6,19 +6,25 @@
     <meta name="color-scheme" content="light dark">
     <meta name="theme-color" content="#010409">
     <script>
-      /* Aplica o tema antes da primeira pintura para evitar o "flash" branco/preto.
-         Preferência salva > preferência do sistema > tema escuro (identidade). */
+      /* Aplica tema e idioma antes da primeira pintura (sem "flash").
+         Tema: preferência salva > preferência do sistema > escuro (identidade).
+         Idioma: português é o padrão; a escolha salva do visitante prevalece. */
       (function () {
         var theme = 'dark';
+        var lang = 'pt';
         try {
-          var stored = localStorage.getItem('portifolio-theme');
-          if (stored === 'light' || stored === 'dark') {
-            theme = stored;
+          var storedTheme = localStorage.getItem('portifolio-theme');
+          if (storedTheme === 'light' || storedTheme === 'dark') {
+            theme = storedTheme;
           } else if (window.matchMedia && window.matchMedia('(prefers-color-scheme: light)').matches) {
             theme = 'light';
           }
-        } catch (error) { /* armazenamento indisponível: segue o escuro */ }
+          var storedLang = localStorage.getItem('portifolio-lang');
+          if (storedLang === 'en' || storedLang === 'pt') lang = storedLang;
+        } catch (error) { /* armazenamento indisponível: segue os padrões */ }
         document.documentElement.setAttribute('data-theme', theme);
+        document.documentElement.setAttribute('data-lang', lang);
+        document.documentElement.lang = lang === 'en' ? 'en' : 'pt-BR';
         var meta = document.querySelector('meta[name="theme-color"]');
         if (meta) meta.setAttribute('content', theme === 'light' ? '#f6f8fb' : '#010409');
       })();
@@ -55,12 +61,16 @@
     </noscript>
   </head>
   <body id="top">
-    <a class="skip-link" href="#conteudo">Ir para o conteúdo</a>
+    <a class="skip-link" href="#conteudo" data-i18n="skip">Ir para o conteúdo</a>
 
     <header class="site-header" data-header>
-      <nav class="nav container" aria-label="Navegação principal">
-        <a class="nav__brand" href="#top" data-brand aria-label="Voltar ao início"></a>
+      <nav class="nav container" data-i18n-aria="navAria" aria-label="Navegação principal">
+        <a class="nav__brand" href="#top" data-brand data-i18n-aria="brandAria" aria-label="Voltar ao início"></a>
         <ul class="nav__links" data-nav-links></ul>
+        <div class="lang-switch" role="group" data-i18n-aria="langAria" aria-label="Idioma">
+          <button type="button" data-lang-pt aria-pressed="true" aria-label="Português" lang="pt-BR">PT</button>
+          <button type="button" data-lang-en aria-pressed="false" aria-label="English" lang="en">EN</button>
+        </div>
         <button class="theme-toggle" type="button" role="switch" aria-checked="false" aria-label="Mudar para tema claro" title="Alternar tema claro/escuro" data-theme-toggle>
           <svg class="theme-toggle__sun" viewBox="0 0 24 24" aria-hidden="true">
             <circle cx="12" cy="12" r="4" fill="currentColor"/>
@@ -111,7 +121,7 @@
         <div class="hero__halo" aria-hidden="true" data-hero-halo></div>
         <div class="hero__inner container">
           <div class="hero__content" data-hero-content></div>
-          <a class="scroll-cue" href="#tecnologias" aria-label="Ir para tecnologias">
+          <a class="scroll-cue" href="#tecnologias" data-i18n-aria="scrollCue" aria-label="Ir para tecnologias">
             <span aria-hidden="true"></span>
           </a>
         </div>

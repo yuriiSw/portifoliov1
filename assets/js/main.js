@@ -1,17 +1,25 @@
 import { loadContent, renderPortfolio } from './render.js';
 import { setupHeroViz } from './hero-viz.js';
 import { setupTheme } from './theme.js';
+import { setupLangSwitch, getLang } from './lang.js';
+import { ui } from './i18n.js';
+
+/* Conteúdo dos dois idiomas. Português é o principal; o inglês é opcional. */
+const contentStore = { pt: null, en: null };
 
 function setupMenu() {
   const button = document.querySelector('[data-menu-button]');
   const menu = document.querySelector('[data-mobile-menu]');
   if (!button || !menu) return;
 
+  // Estado inicial (o HTML estático nasce em português).
+  button.setAttribute('aria-label', ui().menuOpen);
+
   const focusables = () => [...menu.querySelectorAll('a[href], button:not([disabled])')];
 
   const setOpen = (open, restoreFocus = true) => {
     button.setAttribute('aria-expanded', String(open));
-    button.setAttribute('aria-label', open ? 'Fechar menu' : 'Abrir menu');
+    button.setAttribute('aria-label', open ? ui().menuClose : ui().menuOpen);
     menu.setAttribute('aria-hidden', String(!open));
     menu.classList.toggle('is-open', open);
     document.body.classList.toggle('menu-open', open);
@@ -58,13 +66,18 @@ function setupMenu() {
       first.focus();
     }
   });
+
+  // Idioma trocado: o rótulo do botão acompanha (aberto/fechado).
+  window.addEventListener('langchange', () => {
+    button.setAttribute('aria-label', button.getAttribute('aria-expanded') === 'true' ? ui().menuClose : ui().menuOpen);
+  });
 }
 
-function setupReveal() {
+function setupReveal(instant = false) {
   const items = [...document.querySelectorAll('[data-reveal]')];
   if (!items.length) return;
 
-  if (window.matchMedia('(prefers-reduced-motion: reduce)').matches || !('IntersectionObserver' in window)) {
+  if (instant || window.matchMedia('(prefers-reduced-motion: reduce)').matches || !('IntersectionObserver' in window)) {
     items.forEach((item) => item.classList.add('is-visible'));
     return;
   }
@@ -97,36 +110,41 @@ function notifyNavChange() {
   window.dispatchEvent(new CustomEvent('nav:active-change'));
 }
 
+/* Navegação ativa: o estado vive em escopo de módulo porque a troca de
+   idioma recria os links e o setup roda de novo — os listeners globais,
+   porém, são registrados uma única vez. */
+let activeNav = null;
+
+function setActiveNav(links, id) {
+  let changed = false;
+
+  links.forEach((link) => {
+    const shouldBeActive = link.dataset.navLink === id;
+    const isActive = link.getAttribute('aria-current') === 'location';
+
+    if (shouldBeActive && !isActive) {
+      link.setAttribute('aria-current', 'location');
+      changed = true;
+    } else if (!shouldBeActive && isActive) {
+      link.removeAttribute('aria-current');
+      changed = true;
+    }
+  });
+
+  if (changed) notifyNavChange();
+}
+
 function setupActiveNavigation() {
   const links = [...document.querySelectorAll('[data-nav-link]')];
   const sections = links
     .map((link) => document.getElementById(link.dataset.navLink))
     .filter(Boolean);
-  if (!links.length || !sections.length || !('IntersectionObserver' in window)) return;
+  if (!links.length || !sections.length || !('IntersectionObserver' in window)) {
+    activeNav = null;
+    return;
+  }
 
-  const setActive = (id) => {
-    let changed = false;
-
-    links.forEach((link) => {
-      const shouldBeActive = link.dataset.navLink === id;
-      const isActive = link.getAttribute('aria-current') === 'location';
-
-      if (shouldBeActive && !isActive) {
-        link.setAttribute('aria-current', 'location');
-        changed = true;
-      } else if (!shouldBeActive && isActive) {
-        link.removeAttribute('aria-current');
-        changed = true;
-      }
-    });
-
-    if (changed) notifyNavChange();
-  };
-
-  const clearActiveAtTop = () => {
-    if (window.scrollY > Math.min(window.innerHeight * 0.5, 400)) return;
-    setActive(null);
-  };
+  activeNav = { links, sections };
 
   const observer = new IntersectionObserver((entries) => {
     const visible = entries
@@ -134,55 +152,66 @@ function setupActiveNavigation() {
       .sort((a, b) => b.intersectionRatio - a.intersectionRatio)[0];
     if (!visible) return;
 
-    setActive(visible.target.id);
+    setActiveNav(links, visible.target.id);
   }, { rootMargin: '-40% 0px -45% 0px', threshold: [0, 0.25, 0.5] });
 
   sections.forEach((section) => observer.observe(section));
-  window.addEventListener('scroll', clearActiveAtTop, { passive: true });
-  clearActiveAtTop();
 }
 
-/* Cápsula que acompanha o item ativo e desliza até o item sob o cursor. */
+window.addEventListener('scroll', () => {
+  if (!activeNav || window.scrollY > Math.min(window.innerHeight * 0.5, 400)) return;
+  setActiveNav(activeNav.links, null);
+}, { passive: true });
+
+/* Cápsula que acompanha o item ativo e desliza até o item sob o cursor.
+   Mesma ideia da navegação ativa: estado em escopo de módulo. */
+let navIndicator = null;
+
+function syncNavIndicator() {
+  if (!navIndicator) return;
+  const { list, indicator } = navIndicator;
+
+  const link = navIndicator.hovered ?? list.querySelector('.nav__link[aria-current="location"]:not(.nav__cta)');
+
+  if (!link) {
+    indicator.classList.remove('is-visible');
+    return;
+  }
+
+  const listBox = list.getBoundingClientRect();
+  const box = link.getBoundingClientRect();
+
+  indicator.style.setProperty('--indicator-x', `${box.left - listBox.left}px`);
+  indicator.style.setProperty('--indicator-width', `${box.width}px`);
+  indicator.classList.add('is-visible');
+}
+
 function setupNavIndicator() {
   const list = document.querySelector('[data-nav-links]');
   const indicator = list?.querySelector('[data-nav-indicator]');
-  if (!list || !indicator) return;
+  if (!list || !indicator) {
+    navIndicator = null;
+    return;
+  }
 
-  let hovered = null;
-
-  const current = () => hovered ?? list.querySelector('.nav__link[aria-current="location"]:not(.nav__cta)');
-
-  const sync = () => {
-    const link = current();
-
-    if (!link) {
-      indicator.classList.remove('is-visible');
-      return;
-    }
-
-    const listBox = list.getBoundingClientRect();
-    const box = link.getBoundingClientRect();
-
-    indicator.style.setProperty('--indicator-x', `${box.left - listBox.left}px`);
-    indicator.style.setProperty('--indicator-width', `${box.width}px`);
-    indicator.classList.add('is-visible');
-  };
+  navIndicator = { list, indicator, hovered: null };
 
   list.addEventListener('pointerover', (event) => {
     const link = event.target.closest('.nav__link');
-    hovered = link && !link.classList.contains('nav__cta') ? link : null;
-    sync();
+    navIndicator.hovered = link && !link.classList.contains('nav__cta') ? link : null;
+    syncNavIndicator();
   });
 
   list.addEventListener('pointerleave', () => {
-    hovered = null;
-    sync();
+    navIndicator.hovered = null;
+    syncNavIndicator();
   });
 
-  window.addEventListener('nav:active-change', sync);
-  window.addEventListener('resize', sync, { passive: true });
-  sync();
+  syncNavIndicator();
 }
+
+window.addEventListener('nav:active-change', syncNavIndicator);
+window.addEventListener('resize', syncNavIndicator, { passive: true });
 
 function setupImageFallbacks() {
   document.querySelectorAll('img').forEach((image) => {
@@ -313,42 +342,70 @@ function setupGallery() {
   start();
 }
 
-function safe(fn) {
+function safe(fn, ...args) {
   try {
-    fn();
+    fn(...args);
   } catch (error) {
     console.error('Falha ao iniciar um módulo da página:', error);
   }
 }
 
+/* Setups que dependem do conteúdo: rodam de novo a cada troca de idioma,
+   já que a árvore do conteúdo é recriada. */
+function runContentSetups(instant) {
+  [
+    () => setupReveal(instant),
+    setupHeroViz,
+    setupActiveNavigation,
+    setupNavIndicator,
+    setupImageFallbacks,
+    setupSpotlight,
+    setupGallery
+  ].forEach((fn) => safe(fn));
+}
+
+function renderSite(lang, { instant = false } = {}) {
+  const content = contentStore[lang] || contentStore.pt;
+  if (!content) return;
+
+  renderPortfolio(content);
+  document.documentElement.classList.add('js-ready');
+
+  // Troca de idioma: conteúdo já está em cena, a reentrada escalonada não faz sentido.
+  if (instant) {
+    document.querySelectorAll('[data-reveal]').forEach((item) => item.classList.add('is-visible'));
+  }
+
+  runContentSetups(instant);
+}
+
 async function init() {
-  // O tema funciona mesmo se o conteúdo falhar: o botão vive no HTML estático.
+  // Tema e idioma funcionam mesmo se o conteúdo falhar: os controles são estáticos.
   setupTheme();
+  setupLangSwitch({ onSwitch: (lang) => renderSite(lang, { instant: true }) });
 
-  const content = await loadContent();
+  const [ptResult, enResult] = await Promise.allSettled([
+    loadContent('content.json'),
+    loadContent('content.en.json', { quiet: true })
+  ]);
 
-  if (!content) {
+  if (ptResult.status === 'fulfilled') contentStore.pt = ptResult.value;
+  if (enResult.status === 'fulfilled') contentStore.en = enResult.value;
+
+  if (!contentStore.pt) {
     // Sem JSON o site ainda precisa comunicar o essencial: mostra o bloco estático.
     document.getElementById('fallback')?.removeAttribute('hidden');
     return;
   }
 
-  renderPortfolio(content);
-  document.documentElement.classList.add('js-ready');
-
   [
     mountScrollProgress,
     setupMenu,
-    setupReveal,
-    setupHeroViz,
     setupHeroParallax,
-    setupActiveNavigation,
-    setupNavIndicator,
-    setupImageFallbacks,
-    setupScrollState,
-    setupSpotlight,
-    setupGallery
+    setupScrollState
   ].forEach(safe);
+
+  renderSite(getLang());
 }
 
 init();

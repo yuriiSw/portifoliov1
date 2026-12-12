@@ -4,6 +4,8 @@
    3. A cor nova se revela em círculo a partir do botão (View Transitions API),
       com degradez suave de cores como alternativa quando não há suporte. */
 
+import { ui } from './i18n.js';
+
 const STORAGE_KEY = 'portifolio-theme';
 
 const systemPrefersLight = () =>
@@ -48,11 +50,10 @@ export function setupTheme() {
 
   const apply = (theme, { notify = true } = {}) => {
     root.dataset.theme = theme;
+    const labels = ui().themeAria;
     toggle.setAttribute('aria-checked', String(theme === 'light'));
-    toggle.setAttribute(
-      'aria-label',
-      theme === 'light' ? 'Mudar para tema escuro' : 'Mudar para tema claro'
-    );
+    toggle.setAttribute('aria-label', theme === 'light' ? labels.toDark : labels.toLight);
+    toggle.setAttribute('title', labels.label);
     syncThemeColor(theme);
 
     if (notify) {
@@ -95,6 +96,9 @@ export function setupTheme() {
 
   // Sincroniza o estado inicial (aria, label, cor da barra do navegador).
   apply(currentTheme(), { notify: false });
+
+  // Idioma trocado: só os rótulos mudam, o tema continua o mesmo.
+  window.addEventListener('langchange', () => apply(currentTheme(), { notify: false }));
 
   toggle.addEventListener('click', () => {
     commit(currentTheme() === 'light' ? 'dark' : 'light');

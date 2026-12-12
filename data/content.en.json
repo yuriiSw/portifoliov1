@@ -1,0 +1,263 @@
+{
+  "meta": {
+    "siteTitle": "Yuri Woycick — Junior Support Analyst",
+    "siteDescription": "I work in N1 technical support, infrastructure and data automation. Bachelor of Information Systems from FMU, with experience at Procon-SP and Mercado Livre.",
+    "url": "https://yuriisw.github.io/portifoliov1/",
+    "ogImage": "./assets/img/og-image.png",
+    "locale": "en",
+    "themeColors": { "dark": "#010409", "light": "#f6f8fb" },
+    "keywords": [
+      "technical support",
+      "service desk",
+      "field service",
+      "asset management",
+      "data automation",
+      "Excel VBA",
+      "SQL",
+      "junior backend"
+    ]
+  },
+  "person": {
+    "name": "Yuri Woycick",
+    "role": "Junior Support Analyst",
+    "tagline": "I started by taking devices apart. Today I take problems apart.",
+    "location": "ABC Paulista and São Paulo capital",
+    "availability": "Available",
+    "email": "yuriwoycick@gmail.com",
+    "avatar": "",
+    "gallery": [
+      { "src": "./assets/img/galeria-1.webp", "alt": "Yuri Woycick in cap and gown, smiling, at the graduation ceremony" },
+      { "src": "./assets/img/galeria-2.webp", "alt": "Event screen showing Yuri receiving his diploma next to a professor" },
+      { "src": "./assets/img/galeria-3.webp", "alt": "Yuri standing in his gown, holding the graduation scroll" },
+      { "src": "./assets/img/galeria-4.webp", "alt": "Yuri smiling with the scroll in his hands, close-up" },
+      { "src": "./assets/img/galeria-5.webp", "alt": "The Alerta Med capstone team gathered in front of the presentation poster" }
+    ],
+    "resumeUrl": "",
+    "socials": [
+      { "label": "GitHub", "url": "https://github.com/yuriiSw", "icon": "github" },
+      { "label": "LinkedIn", "url": "https://www.linkedin.com/in/yuriwds/", "icon": "linkedin" },
+      { "label": "E-mail", "url": "mailto:yuriwoycick@gmail.com", "icon": "mail" }
+    ]
+  },
+  "hero": {
+    "eyebrow": "N1 and N2 support, infrastructure and data",
+    "headline": "Support that resolves.\nData that becomes decisions.",
+    "subheadline": "Bachelor of Information Systems from FMU, with experience in N1 and N2 IT support, field service and infrastructure. I build solutions that turn data into information.",
+    "primaryCta": { "label": "See my projects", "url": "#projetos" },
+    "secondaryCta": { "label": "See my journey", "url": "#experiencia" },
+    "highlights": [
+      { "value": "500+", "label": "equipment kits renewed at Procon-SP", "icon": "devices" },
+      { "value": "50k+", "label": "records turned into information", "icon": "table" },
+      { "value": "2,000+", "label": "IT assets managed", "icon": "server" },
+      { "value": "N1 and N2", "label": "on-site and remote support", "icon": "headset" }
+    ]
+  },
+  "techMarquee": [
+    "Service Desk N1",
+    "Active Directory",
+    "Jira Service Management",
+    "Microsoft 365",
+    "Windows",
+    "Networking and Wi-Fi",
+    "SQL Server",
+    "Excel and VBA",
+    "Dashboards",
+    "Basic Python",
+    "HTML, CSS and JavaScript",
+    "Git",
+    "LGPD"
+  ],
+  "sections": {
+    "projects": { "kicker": "Portfolio", "heading": "Selected projects" },
+    "experience": { "kicker": "Career", "heading": "Experience" }
+  },
+  "projects": [
+    {
+      "title": "Alerta Med",
+      "kind": "Capstone",
+      "year": "2025",
+      "role": "UX, MongoDB database and testing",
+      "summary": "Final graduation project built by a team of seven. I was involved end to end: from the initial idea to the MongoDB database setup, through UX, testing and fixes, all the way to the final presentation.",
+      "image": "./assets/img/alerta-med.webp",
+      "imageSmall": "./assets/img/alerta-med-800.webp",
+      "imageWidth": 1586,
+      "imageHeight": 992,
+      "alt": "Translucent medical cross with an accessibility symbol on a dark background",
+      "tags": ["Accessibility", "UX", "MongoDB", "Python"],
+      "liveUrl": "",
+      "codeUrl": "https://github.com/yuriiSw/PROJETO-AlertaMed",
+      "featured": true
+    },
+    {
+      "title": "Rental System",
+      "kind": "Academic",
+      "year": "2024",
+      "role": "Front-end, back-end and integration",
+      "summary": "Academic project with authentication and full CRUD. I worked on the front-end, the back-end and the database integration.",
+      "image": "./assets/img/sistema-locadora.webp",
+      "imageSmall": "./assets/img/sistema-locadora-800.webp",
+      "imageWidth": 1586,
+      "imageHeight": 992,
+      "alt": "Translucent clapperboard connected to a database on a dark background",
+      "tags": ["Front-end", "Back-end", "Database"],
+      "liveUrl": "",
+      "codeUrl": "https://github.com/yuriiSw/Projeto-Locadora-",
+      "featured": false
+    },
+    {
+      "title": "HR Database",
+      "kind": "Academic",
+      "year": "2024",
+      "role": "Data modeling, validations and export",
+      "summary": "Human Resources database with table relationships, validations, charts and Excel export.",
+      "image": "./assets/img/base-rh.webp",
+      "imageSmall": "./assets/img/base-rh-800.webp",
+      "imageWidth": 1586,
+      "imageHeight": 992,
+      "alt": "Translucent database connected to four tables on a dark background",
+      "tags": ["Database", "Excel", "Validations"],
+      "liveUrl": "",
+      "codeUrl": "https://github.com/yuriiSw/BD_RH_FMU_Yuri_5s",
+      "featured": false
+    }
+  ],
+  "about": {
+    "kicker": "About",
+    "heading": "How I got here",
+    "lead": [
+      "My relationship with technology began before I understood how it worked. It began with a screwdriver.",
+      "I would open devices to find out what was inside and then try to put them back together. Family cell phones, old computers and equipment that had stopped working became objects of investigation. I didn't just want to fix them. I wanted to understand what had happened."
+    ],
+    "detailsLabel": "Read the full story",
+    "details": [
+      "Over time, that curiosity turned into a passion for learning. I began to seek not only answers to the problems that appeared, but also the knowledge to understand how technology is built, applied and improved. It was that desire to learn that led me to study Information Systems and to dive deeper into programming, databases, networks, infrastructure, support and data analysis.",
+      "For me, technology and support go hand in hand. Every technology exists to meet a need — directly, when it helps a person complete a task, or indirectly, when it sustains the processes, systems and services that make that task possible. That is why support is not just about fixing a failure. It is about making sure technology fulfills its purpose.",
+      "In practice, that means listening to the user, investigating the root of the problem, analyzing equipment, systems, networks and data, applying the right solution and documenting what was done. It also means translating technical language, guiding people and helping processes become clearer, safer and more efficient.",
+      "My education and professional experiences reinforced that vision. Every practical situation also became a learning opportunity: understanding a new tool, researching a cause, testing a solution, organizing information or finding a better way to perform a task. Learning, for me, is not a separate step from work. It is part of the work itself.",
+      "Lately, I have also been studying and using artificial intelligence to support my tasks and studies. I have been learning to use it as a tool for research, organization, review, idea generation and exploring possibilities. What interests me most is seeing how AI can assist reasoning without replacing human judgment: it helps speed up paths, but it demands well-formed questions, critical thinking and fact-checking.",
+      "Technology keeps changing, and it is precisely that constant transformation that keeps my interest alive. The more I learn, the more I realize there is always something new to investigate, understand and apply."
+    ],
+    "closing": [
+      "The tool has changed since that first screwdriver. The curiosity hasn't.",
+      "I keep looking for ways technology can work better — and how I can help people and processes use it with more clarity, safety and efficiency."
+    ],
+    "skillGroups": [
+      {
+        "title": "Support",
+        "items": [
+          "Service Desk N1",
+          "Troubleshooting",
+          "Field Service",
+          "Onboarding",
+          "ITSM and SLA",
+          "Jira Service Management",
+          "Active Directory",
+          "Google Workspace",
+          "Microsoft 365",
+          "AnyDesk and TeamViewer"
+        ]
+      },
+      {
+        "title": "Infrastructure",
+        "items": [
+          "Windows",
+          "Networking and Wi-Fi",
+          "Switches and patch panels",
+          "Structured cabling",
+          "Hardware",
+          "Printers",
+          "UCS",
+          "Asset and inventory management",
+          "MDM"
+        ]
+      },
+      {
+        "title": "Data",
+        "items": [
+          "Data analysis",
+          "SQL",
+          "SQL Server",
+          "Advanced Excel",
+          "Macros and VBA",
+          "Dashboards",
+          "Basic Python",
+          "MongoDB"
+        ]
+      },
+      {
+        "title": "Development",
+        "items": ["HTML", "CSS", "JavaScript", "PHP", "Git and GitHub"]
+      },
+      {
+        "title": "Fundamentals",
+        "items": ["LGPD", "Information security", "CCNA", "HCIA-5G"]
+      },
+      {
+        "title": "Education",
+        "items": [
+          "Information Systems — FMU",
+          "Bachelor's degree · 2022–2025",
+          "GPA 8.90",
+          "Top student of the course in the 1st semester of 2024",
+          "Class representative"
+        ]
+      },
+      {
+        "title": "Interests",
+        "items": ["Automating IT processes with AI (personal study)"]
+      },
+      {
+        "title": "Languages",
+        "items": ["Portuguese — fluent/native", "English — intermediate (B1)"]
+      },
+      {
+        "title": "Certifications",
+        "items": [
+          "CCNA: Introduction to Networks — Cisco",
+          "IT Essentials — Cisco",
+          "Cybersecurity Essentials — Cisco",
+          "Cybersecurity Fundamentals — IBM",
+          "HCIA-5G — Huawei",
+          "Big Data & Analytics — FIAP",
+          "Python Programming Language — Fundação Bradesco",
+          "Database Administration — Fundação Bradesco",
+          "Privacy and Data Protection — SENAI",
+          "AI Solutions on GitHub — Fundação Bradesco"
+        ]
+      }
+    ]
+  },
+  "experience": [
+    {
+      "role": "Junior Support Technician I",
+      "company": "Randstad Brasil · Mercado Livre",
+      "period": "September 2026 — November 2026",
+      "description": "N1 support and field service on the Internal Systems Shipping team (SSP52). I supported notebooks, TC22 collectors, 2D scanners, RFID and Zebra printers, using Jira Service Management, Active Directory, Google Workspace, UCS and MDM. I also handled onboarding and the IT asset inventory, and created automations to manage those assets. I supported the administrative staff as well, with troubleshooting and account management in Active Directory and Google Workspace (activation, unlocking and configuration of new employees), plus desktop support. The asset inventory was kept in spreadsheets, with the location, assigned employee and status of each device.",
+      "url": ""
+    },
+    {
+      "role": "IT Intern",
+      "company": "Fundação Procon-SP",
+      "period": "June 2025 — December 2025",
+      "description": "On-site N1/N2 support: application installation, troubleshooting networks, Wi-Fi and printers, hardware maintenance, user accounts in Active Directory and domain configuration, plus Microsoft Office 365 support. I also worked with remote support (AnyDesk, TeamViewer and Quick Assist), technical documentation and user guidance. I took part in renewing around 500 equipment kits and in automating — with spreadsheets and charts — a base of more than 50,000 records from the Não Se Cale program, a course for women in vulnerable situations.",
+      "url": ""
+    },
+    {
+      "role": "Website Editor (volunteer)",
+      "company": "Profissionalizando Vidas",
+      "period": "January 2020 — December 2021",
+      "description": "Responsible for managing and updating the institutional website. That is where I learned organization, attention to detail and digital content maintenance.",
+      "url": ""
+    }
+  ],
+  "contact": {
+    "kicker": "Contact",
+    "heading": "Let's talk.",
+    "text": "I am open to Junior Support Analyst, Support Technician, N1 Service Desk, Field Service and Junior Infrastructure Analyst positions. I am also interested in Junior Data Analyst and Junior Backend Developer opportunities. Available for on-site, hybrid or remote work in the ABC Paulista region and the city of São Paulo.",
+    "email": "yuriwoycick@gmail.com"
+  },
+  "footer": {
+    "note": "",
+    "credit": "© {ano} Yuri Woycick"
+  }
+}
