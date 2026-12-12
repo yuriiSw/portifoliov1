@@ -99,7 +99,6 @@ function renderMeta({ meta, person }) {
   document.title = meta.siteTitle;
 
   setMeta('meta[name="description"]', meta.siteDescription);
-  setMeta('meta[name="theme-color"]', meta.themeColor);
   setMeta('meta[property="og:title"]', meta.siteTitle);
   setMeta('meta[property="og:description"]', meta.siteDescription);
   setMeta('meta[property="og:url"]', meta.url);
@@ -108,6 +107,16 @@ function renderMeta({ meta, person }) {
   setMeta('meta[name="twitter:title"]', meta.siteTitle);
   setMeta('meta[name="twitter:description"]', meta.siteDescription);
   setMeta('meta[name="twitter:image"]', absoluteUrl(meta.ogImage, meta.url));
+
+  // Cor da barra do navegador por tema: o theme.js lê esses data-* na troca.
+  const themeMeta = document.querySelector('meta[name="theme-color"]');
+  if (themeMeta) {
+    const themeColors = meta.themeColors ?? {};
+    themeMeta.dataset.themeDark = themeColors.dark || '#010409';
+    themeMeta.dataset.themeLight = themeColors.light || '#f6f8fb';
+    const currentTheme = document.documentElement.dataset.theme === 'light' ? 'light' : 'dark';
+    themeMeta.setAttribute('content', currentTheme === 'light' ? themeMeta.dataset.themeLight : themeMeta.dataset.themeDark);
+  }
 
   const canonical = document.querySelector('link[rel="canonical"]');
   if (canonical && meta.url) canonical.href = meta.url;
@@ -382,6 +391,17 @@ function projectImageAttributes(project) {
   return attributes;
 }
 
+function fillSectionHeading(container, meta, fallbackTitle, headingId) {
+  if (!container) return;
+
+  const kicker = meta?.kicker;
+  const title = meta?.heading || fallbackTitle;
+  const nodes = [];
+  if (kicker) nodes.push(element('p', { className: 'section-kicker', text: kicker }));
+  nodes.push(element('h2', { text: title, attributes: { id: headingId } }));
+  container.replaceChildren(...nodes);
+}
+
 function createProjectCard(project, index) {
   const card = element('article', {
     className: `project-card${project.featured ? ' project-card--featured' : ''}`,
@@ -391,6 +411,11 @@ function createProjectCard(project, index) {
 
   const media = element('div', { className: 'project-card__media' });
   media.append(element('img', { attributes: projectImageAttributes(project) }));
+  media.append(element('span', {
+    className: 'project-card__num',
+    text: String(index + 1).padStart(2, '0'),
+    attributes: { 'aria-hidden': 'true' }
+  }));
 
   const body = element('div', { className: 'project-card__body' });
   const meta = element('div', { className: 'project-card__meta' });
@@ -418,9 +443,10 @@ function createProjectCard(project, index) {
   return card;
 }
 
-function renderProjects(projects) {
+function renderProjects(projects, sectionMeta) {
   if (!projects?.length) return;
   const section = query(SELECTORS.projectsSection);
+  fillSectionHeading(section.querySelector('.section-heading'), sectionMeta, 'Projetos selecionados', 'projects-heading');
   const sorted = [...projects].sort((a, b) => Number(b.featured) - Number(a.featured));
   query(SELECTORS.projectsGrid).replaceChildren(...sorted.map(createProjectCard));
   section.hidden = false;
@@ -513,6 +539,9 @@ function renderAbout(about, person) {
   }
 
   const heading = element('h2', { text: about.heading, attributes: { id: 'about-heading', 'data-reveal': '' } });
+  const kicker = about.kicker
+    ? element('p', { className: 'section-kicker', text: about.kicker, attributes: { 'data-reveal': '' } })
+    : null;
   const copy = element('div', { className: 'about__copy', attributes: { 'data-reveal': '' } });
 
   lead.forEach((paragraph) => copy.append(element('p', { text: paragraph })));
@@ -544,7 +573,7 @@ function renderAbout(about, person) {
     groups.append(wrapper);
   });
 
-  content.replaceChildren(heading, copy, groups);
+  content.replaceChildren(...[kicker, heading, copy, groups].filter(Boolean));
   section.hidden = false;
 }
 
@@ -572,9 +601,10 @@ function createExperienceItem(item, index) {
   return entry;
 }
 
-function renderExperience(items) {
+function renderExperience(items, sectionMeta) {
   if (!items?.length) return;
   const section = query(SELECTORS.experienceSection);
+  fillSectionHeading(section.querySelector('.section-heading'), sectionMeta, 'Experiência', 'experience-heading');
   query(SELECTORS.experienceList).replaceChildren(...items.map(createExperienceItem));
   section.hidden = false;
 }
@@ -599,7 +629,10 @@ function renderContact(contact, person) {
   const body = element('div', { className: 'contact__body' });
   body.append(text, reach);
 
-  content.replaceChildren(heading, body);
+  const kicker = contact.kicker
+    ? element('p', { className: 'section-kicker', text: contact.kicker, attributes: { 'data-reveal': '' } })
+    : null;
+  content.replaceChildren(...[kicker, heading, body].filter(Boolean));
   section.hidden = false;
 }
 
@@ -638,9 +671,9 @@ export function renderPortfolio(content) {
   renderNavigation(content);
   renderHero(content.hero, content.person);
   renderTech(content.techMarquee);
-  renderProjects(content.projects);
+  renderProjects(content.projects, content.sections?.projects);
   renderAbout(content.about, content.person);
-  renderExperience(content.experience);
+  renderExperience(content.experience, content.sections?.experience);
   renderContact(content.contact, content.person);
   renderFooter(content.footer);
 }

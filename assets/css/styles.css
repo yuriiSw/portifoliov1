@@ -1,21 +1,27 @@
 /* ============================================================
-   Portfólio ultra dark — sistema visual v2
-   1. Tokens
-   2. Base
-   3. Layout
-   4. Navegação
-   5. Hero
-   6. Faixa de tecnologias
-   7. Projetos
-   8. Sobre
-   9. Experiência
-   10. Contato e rodapé
-   11. Movimento
-   12. Responsivo
-   13. Camada de transições extras
+   Portfólio — sistema visual v3
+   Tema claro + escuro com troca orgânica, tokens completos.
+   1.  Tipografia
+   2.  Tokens (tema escuro padrão + tema claro)
+   3.  Base
+   4.  Layout
+   5.  Navegação (+ botão de tema)
+   6.  Hero
+   7.  Faixa de tecnologias
+   8.  Projetos
+   9.  Sobre
+   10. Experiência
+   11. Contato e rodapé
+   12. Movimento
+   13. Responsivo
+   14. Camada de transições extras
+   15. Conteúdo essencial sem JavaScript
+   16. Custo de pintura em telas pequenas
+   17. Impressão
+   18. Troca de tema (ícones, transição de cores e revelação circular)
    ============================================================ */
 
-/* 1. Tokens */
+/* 1. Tipografia */
 @font-face {
   font-family: "Archivo";
   src: url("../fonts/archivo-latin.woff2") format("woff2");
@@ -25,20 +31,11 @@
   font-display: swap;
 }
 
+/* 2. Tokens
+   O tema escuro vive no :root (identidade base; também vale sem JS).
+   O tema claro sobrescreve tudo em [data-theme="light"]. */
 :root {
-  --bg: #000000;
-  --bg-elev: #050a14;
-  --panel: #070d19;
-  --loose: #ffb040;
-  --surface: rgba(255, 255, 255, 0.04);
-  --surface-hover: rgba(255, 255, 255, 0.07);
-  --border: rgba(150, 190, 255, 0.13);
-  --border-strong: rgba(160, 200, 255, 0.26);
-  --text: #f2f6fc;
-  --text-dim: #a3aec0;
-  --text-faint: #8693a8;
-  --accent: #2997ff;
-  --accent-soft: rgba(41, 151, 255, 0.14);
+  /* Escala e movimento (iguais nos dois temas) */
   --radius-sm: 8px;
   --radius: 12px;
   --radius-lg: 16px;
@@ -51,10 +48,180 @@
   --ease-out: cubic-bezier(0.22, 0.61, 0.36, 1);
   --dur: 0.7s;
   --font: "Archivo", -apple-system, BlinkMacSystemFont, "SF Pro Display", "Inter", system-ui, sans-serif;
+
   color-scheme: dark;
+
+  /* Fundos */
+  --bg: #010409;
+  --bg-elev: #060c16;
+  --panel: #0a1120;
+  --panel-hover: #0d1526;
+  --surface: rgba(255, 255, 255, 0.04);
+  --surface-hover: rgba(255, 255, 255, 0.07);
+
+  /* Contornos */
+  --border: rgba(150, 190, 255, 0.13);
+  --border-strong: rgba(160, 200, 255, 0.26);
+  --border-hover: rgba(255, 255, 255, 0.34);
+
+  /* Texto */
+  --text: #f2f6fc;
+  --text-dim: #a3aec0;
+  --text-faint: #8693a8;
+
+  /* Marca */
+  --accent: #2997ff;
+  --accent-strong: #66b4ff;
+  --accent-text: #8cc6ff;
+  --accent-soft: rgba(41, 151, 255, 0.14);
+  --loose: #ffb040;
+
+  /* Estado */
+  --ok: #34c759;
+  --ok-soft: rgba(52, 199, 89, 0.16);
+  --ok-fade: rgba(52, 199, 89, 0);
+
+  /* Botões sólidos */
+  --solid: #f2f6fc;
+  --solid-hover: #e6e6eb;
+  --on-solid: #060a12;
+  --on-accent: #04101f;
+  --solid-glow: 0 14px 34px -14px rgba(242, 246, 252, 0.3);
+
+  /* Luzes de fundo */
+  --halo-blue-a: rgba(24, 100, 220, 0.3);
+  --halo-blue-b: rgba(24, 100, 220, 0.08);
+  --halo-amber: rgba(255, 176, 64, 0.14);
+  --grid-dot: rgba(150, 190, 255, 0.2);
+
+  /* Textura */
+  --grain-opacity: 0.028;
+
+  /* Cabeçalho */
+  --header-bg: rgba(1, 4, 9, 0.6);
+  --header-bg-scrolled: rgba(1, 4, 9, 0.86);
+  --header-border: rgba(255, 255, 255, 0.07);
+  --header-border-scrolled: rgba(255, 255, 255, 0.11);
+  --notice-bg: rgba(10, 10, 12, 0.92);
+
+  /* Marca e indicador da navegação */
+  --mark-bg: linear-gradient(180deg, rgba(255, 255, 255, 0.1), rgba(255, 255, 255, 0.02));
+  --mark-bg-hover: linear-gradient(180deg, rgba(255, 255, 255, 0.16), rgba(255, 255, 255, 0.04));
+  --indicator-bg: linear-gradient(180deg, rgba(255, 255, 255, 0.14), rgba(255, 255, 255, 0.055));
+  --indicator-border: rgba(255, 255, 255, 0.13);
+  --indicator-highlight: rgba(255, 255, 255, 0.09);
+  --indicator-shadow: 0 10px 24px -16px rgba(0, 0, 0, 0.95);
+
+  /* Elevação dos cards */
+  --panel-edge: rgba(255, 255, 255, 0.05);
+  --shadow-card: 0 1px 0 rgba(255, 255, 255, 0.02);
+  --shadow-card-hover: 0 24px 60px -28px rgba(41, 151, 255, 0.35);
+
+  /* Rolagem */
+  --scrollbar-thumb: rgba(255, 255, 255, 0.16);
+  --scrollbar-thumb-hover: rgba(255, 255, 255, 0.28);
+
+  /* Brilhos pontuais */
+  --accent-glow-a: rgba(41, 151, 255, 0.14);
+  --accent-glow-b: rgba(41, 151, 255, 0.55);
+
+  /* Títulos com degradê */
+  --headline-to: rgba(242, 246, 252, 0.5);
+  --contact-headline-to: rgba(41, 151, 255, 0.9);
+
+  /* Numerais dos cards (as ilustrações são escuras nos dois temas) */
+  --card-num: rgba(242, 246, 252, 0.14);
+  --card-num-hover: rgba(242, 246, 252, 0.32);
+
+  /* Gráfico do hero (trios R G B para o canvas) */
+  --viz-loose: 255 176 64;
+  --viz-sorted: 41 151 255;
+  --viz-peak: 178 217 255;
+
+  /* Película sobre as fotos (independe do tema) */
+  --scrim: rgba(0, 0, 0, 0.42);
+  --scrim-hover: rgba(0, 0, 0, 0.7);
 }
 
-/* 2. Base */
+:root[data-theme="light"] {
+  color-scheme: light;
+
+  --bg: #f6f8fb;
+  --bg-elev: #edf1f7;
+  --panel: #ffffff;
+  --panel-hover: #ffffff;
+  --surface: rgba(13, 22, 41, 0.045);
+  --surface-hover: rgba(13, 22, 41, 0.08);
+
+  --border: rgba(13, 22, 41, 0.1);
+  --border-strong: rgba(13, 22, 41, 0.2);
+  --border-hover: rgba(13, 22, 41, 0.34);
+
+  --text: #0d1629;
+  --text-dim: #46536c;
+  --text-faint: #67728c;
+
+  --accent: #0a6cd8;
+  --accent-strong: #0757b0;
+  --accent-text: #0a6cd8;
+  --accent-soft: rgba(10, 108, 216, 0.09);
+  --loose: #d97b06;
+
+  --ok: #17a34a;
+  --ok-soft: rgba(23, 163, 74, 0.18);
+  --ok-fade: rgba(23, 163, 74, 0);
+
+  --solid: #0d1629;
+  --solid-hover: #1b2743;
+  --on-solid: #ffffff;
+  --on-accent: #ffffff;
+  --solid-glow: 0 14px 34px -16px rgba(13, 22, 41, 0.5);
+
+  --halo-blue-a: rgba(10, 108, 216, 0.13);
+  --halo-blue-b: rgba(10, 108, 216, 0.04);
+  --halo-amber: rgba(217, 123, 6, 0.1);
+  --grid-dot: rgba(13, 22, 41, 0.14);
+
+  --grain-opacity: 0.05;
+
+  --header-bg: rgba(246, 248, 251, 0.76);
+  --header-bg-scrolled: rgba(246, 248, 251, 0.9);
+  --header-border: rgba(13, 22, 41, 0.08);
+  --header-border-scrolled: rgba(13, 22, 41, 0.12);
+  --notice-bg: rgba(255, 255, 255, 0.95);
+
+  --mark-bg: linear-gradient(180deg, rgba(13, 22, 41, 0.09), rgba(13, 22, 41, 0.03));
+  --mark-bg-hover: linear-gradient(180deg, rgba(13, 22, 41, 0.14), rgba(13, 22, 41, 0.05));
+  --indicator-bg: linear-gradient(180deg, rgba(13, 22, 41, 0.06), rgba(13, 22, 41, 0.025));
+  --indicator-border: rgba(13, 22, 41, 0.12);
+  --indicator-highlight: rgba(255, 255, 255, 0.7);
+  --indicator-shadow: 0 8px 20px -14px rgba(13, 22, 41, 0.35);
+
+  --panel-edge: rgba(255, 255, 255, 0.6);
+  --shadow-card: 0 1px 2px rgba(13, 22, 41, 0.04), 0 14px 34px -22px rgba(13, 22, 41, 0.16);
+  --shadow-card-hover: 0 24px 60px -26px rgba(10, 108, 216, 0.28), 0 10px 28px -14px rgba(13, 22, 41, 0.18);
+
+  --scrollbar-thumb: rgba(13, 22, 41, 0.2);
+  --scrollbar-thumb-hover: rgba(13, 22, 41, 0.34);
+
+  --accent-glow-a: rgba(10, 108, 216, 0.16);
+  --accent-glow-b: rgba(10, 108, 216, 0.5);
+
+  --headline-to: rgba(13, 22, 41, 0.5);
+  --contact-headline-to: rgba(10, 108, 216, 0.95);
+
+  --card-num: rgba(242, 246, 252, 0.2);
+  --card-num-hover: rgba(242, 246, 252, 0.4);
+
+  --viz-loose: 217 123 6;
+  --viz-sorted: 10 108 216;
+  --viz-peak: 11 74 153;
+
+  --scrim: rgba(9, 12, 20, 0.45);
+  --scrim-hover: rgba(9, 12, 20, 0.72);
+}
+
+/* 3. Base */
 *,
 *::before,
 *::after {
@@ -63,7 +230,7 @@
 
 html {
   scroll-behavior: smooth;
-  scrollbar-color: rgba(255, 255, 255, 0.18) var(--bg);
+  scrollbar-color: var(--scrollbar-thumb) var(--bg);
   -webkit-text-size-adjust: 100%;
 }
 
@@ -89,7 +256,7 @@ body::before {
   inset: 0;
   pointer-events: none;
   content: "";
-  opacity: 0.028;
+  opacity: var(--grain-opacity);
   background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.45'/%3E%3C/svg%3E");
 }
 
@@ -121,7 +288,7 @@ button {
 
 ::selection {
   background: var(--accent);
-  color: #000;
+  color: var(--on-accent);
 }
 
 [hidden] {
@@ -158,14 +325,14 @@ h3 {
 ::-webkit-scrollbar-thumb {
   border: 3px solid var(--bg);
   border-radius: 999px;
-  background: rgba(255, 255, 255, 0.16);
+  background: var(--scrollbar-thumb);
 }
 
 ::-webkit-scrollbar-thumb:hover {
-  background: rgba(255, 255, 255, 0.28);
+  background: var(--scrollbar-thumb-hover);
 }
 
-/* 3. Layout */
+/* 4. Layout */
 .container {
   width: min(100%, calc(var(--maxw) + var(--gutter) * 2));
   margin-inline: auto;
@@ -187,6 +354,28 @@ h3 {
   margin: 0;
   font-size: clamp(2.2rem, 5vw, 4rem);
   line-height: 1.02;
+}
+
+/* Selo editorial acima dos títulos de seção */
+.section-kicker {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  margin: 0 0 18px;
+  color: var(--accent-text);
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.24em;
+  line-height: 1;
+  text-transform: uppercase;
+}
+
+.section-kicker::before {
+  width: 28px;
+  height: 1px;
+  background: currentColor;
+  opacity: 0.65;
+  content: "";
 }
 
 .skip-link {
@@ -217,13 +406,13 @@ h3 {
   padding: 12px 16px;
   border: 1px solid var(--border-strong);
   border-radius: var(--radius-sm);
-  background: rgba(10, 10, 12, 0.92);
+  background: var(--notice-bg);
   backdrop-filter: blur(20px);
   color: var(--text-dim);
   font-size: 0.8125rem;
 }
 
-/* 4. Navegação */
+/* 5. Navegação */
 .site-header {
   position: fixed;
   z-index: 60;
@@ -231,8 +420,8 @@ h3 {
   right: 0;
   left: 0;
   height: var(--header-h);
-  border-bottom: 1px solid rgba(255, 255, 255, 0.07);
-  background: rgba(0, 0, 0, 0.6);
+  border-bottom: 1px solid var(--header-border);
+  background: var(--header-bg);
   backdrop-filter: blur(24px) saturate(180%);
   -webkit-backdrop-filter: blur(24px) saturate(180%);
 }
@@ -240,8 +429,8 @@ h3 {
 .nav {
   display: flex;
   align-items: center;
-  justify-content: space-between;
   height: 100%;
+  gap: 10px;
 }
 
 .nav__brand {
@@ -249,6 +438,7 @@ h3 {
   align-items: center;
   gap: 10px;
   min-width: 0;
+  margin-right: auto;
   padding: 5px 10px 5px 5px;
   border: 1px solid transparent;
   border-radius: 14px;
@@ -260,7 +450,7 @@ h3 {
 
 .nav__brand:hover {
   border-color: var(--border);
-  background: rgba(255, 255, 255, 0.035);
+  background: var(--surface);
 }
 
 .nav__mark {
@@ -271,7 +461,7 @@ h3 {
   height: 26px;
   border: 1px solid var(--border-strong);
   border-radius: 8px;
-  background: linear-gradient(180deg, rgba(255, 255, 255, 0.1), rgba(255, 255, 255, 0.02));
+  background: var(--mark-bg);
   color: var(--text);
   font-size: 0.625rem;
   font-weight: 700;
@@ -280,8 +470,8 @@ h3 {
 }
 
 .nav__brand:hover .nav__mark {
-  border-color: rgba(255, 255, 255, 0.3);
-  background: linear-gradient(180deg, rgba(255, 255, 255, 0.16), rgba(255, 255, 255, 0.04));
+  border-color: var(--border-hover);
+  background: var(--mark-bg-hover);
 }
 
 .nav__name {
@@ -302,7 +492,7 @@ h3 {
 
 .nav__role::before {
   margin-inline: 7px;
-  color: rgba(255, 255, 255, 0.2);
+  color: var(--border-strong);
   content: "—";
 }
 
@@ -312,6 +502,7 @@ html.is-scrolled .nav__role {
 }
 
 .nav__links {
+  position: relative;
   display: flex;
   align-items: center;
   gap: clamp(8px, 1.4vw, 22px);
@@ -342,16 +533,16 @@ html.is-scrolled .nav__role {
 
 .nav__cta {
   padding: 9px 16px;
-  border-color: var(--text);
-  background: var(--text);
-  color: var(--bg);
+  border-color: var(--solid);
+  background: var(--solid);
+  color: var(--on-solid);
   font-weight: 600;
 }
 
 .nav__cta:hover {
-  border-color: #e6e6eb;
-  background: #e6e6eb;
-  color: var(--bg);
+  border-color: var(--solid-hover);
+  background: var(--solid-hover);
+  color: var(--on-solid);
 }
 
 .nav__link:hover:not(.nav__cta),
@@ -361,10 +552,6 @@ html.is-scrolled .nav__role {
 
 /* Cápsula que desliza entre os itens: substitui a linha sob o link.
    Posição e largura vêm de --indicator-x / --indicator-width (main.js). */
-.nav__links {
-  position: relative;
-}
-
 .nav__indicator {
   position: absolute;
   top: 50%;
@@ -373,12 +560,12 @@ html.is-scrolled .nav__role {
   height: 34px;
   margin: 0;
   transform: translate3d(var(--indicator-x, 0px), -50%, 0);
-  border: 1px solid rgba(255, 255, 255, 0.13);
+  border: 1px solid var(--indicator-border);
   border-radius: 999px;
-  background: linear-gradient(180deg, rgba(255, 255, 255, 0.14), rgba(255, 255, 255, 0.055));
+  background: var(--indicator-bg);
   box-shadow:
-    inset 0 1px 0 rgba(255, 255, 255, 0.09),
-    0 10px 24px -16px rgba(0, 0, 0, 0.95);
+    inset 0 1px 0 var(--indicator-highlight),
+    var(--indicator-shadow);
   opacity: 0;
   pointer-events: none;
   transition:
@@ -431,8 +618,62 @@ html.is-scrolled .nav__role {
 }
 
 .nav__resume:hover {
-  border-color: var(--text);
+  border-color: var(--border-hover);
   background: var(--surface-hover);
+}
+
+/* Botão de tema: sol e lua que trocam de lugar como o dia e a noite */
+.theme-toggle {
+  position: relative;
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  overflow: hidden;
+  border: 1px solid var(--border);
+  border-radius: 50%;
+  background: transparent;
+  color: var(--text-dim);
+  cursor: pointer;
+  transition: color 0.3s ease, border-color 0.3s ease, background 0.3s ease, box-shadow 0.3s ease;
+}
+
+.theme-toggle:hover {
+  border-color: var(--border-strong);
+  background: var(--surface-hover);
+  color: var(--text);
+  box-shadow: 0 0 0 4px var(--accent-soft);
+}
+
+.theme-toggle svg {
+  position: absolute;
+  width: 18px;
+  height: 18px;
+  transition: transform 0.7s var(--ease), opacity 0.45s ease;
+}
+
+.theme-toggle__sun {
+  opacity: 0;
+  transform: rotate(-120deg) scale(0.35);
+}
+
+.theme-toggle__moon {
+  color: var(--accent);
+  opacity: 1;
+  transform: rotate(0deg) scale(1);
+}
+
+:root[data-theme="light"] .theme-toggle__sun {
+  color: var(--loose);
+  opacity: 1;
+  transform: rotate(0deg) scale(1);
+}
+
+:root[data-theme="light"] .theme-toggle__moon {
+  opacity: 0;
+  transform: rotate(120deg) scale(0.35);
 }
 
 .menu-button {
@@ -470,7 +711,7 @@ html.is-scrolled .nav__role {
   inset: var(--header-h) 0 0;
   visibility: hidden;
   opacity: 0;
-  background: var(--bg);
+  background: linear-gradient(180deg, var(--bg), var(--bg-elev));
   transition: opacity 0.4s var(--ease), visibility 0.4s;
 }
 
@@ -573,7 +814,7 @@ body.menu-open {
   overflow: hidden;
 }
 
-/* 5. Hero */
+/* 6. Hero */
 .hero {
   position: relative;
   display: grid;
@@ -606,9 +847,20 @@ body.menu-open {
 }
 
 .hero__eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
   margin: 0;
   color: var(--text-dim);
   font-size: 0.875rem;
+}
+
+.hero__eyebrow::before {
+  width: 22px;
+  height: 1px;
+  background: var(--accent);
+  opacity: 0.8;
+  content: "";
 }
 
 .hero__body {
@@ -683,12 +935,17 @@ body.menu-open {
   width: 6px;
   height: 6px;
   border-radius: 50%;
-  background: #34c759;
-  box-shadow: 0 0 0 3px rgba(52, 199, 89, 0.16);
+  background: var(--ok);
+  animation: status-pulse 2.6s ease-in-out infinite;
+}
+
+@keyframes status-pulse {
+  0%, 100% { box-shadow: 0 0 0 3px var(--ok-soft); }
+  50% { box-shadow: 0 0 0 6px var(--ok-fade); }
 }
 
 .hero__status-sep {
-  color: rgba(255, 255, 255, 0.22);
+  color: var(--border-strong);
 }
 
 .hero__status-place {
@@ -761,6 +1018,16 @@ body.menu-open {
   text-wrap: balance;
 }
 
+/* O título principal esvanece suavemente para o fundo */
+@supports ((-webkit-background-clip: text) or (background-clip: text)) {
+  .hero h1 {
+    background-image: linear-gradient(120deg, var(--text) 22%, var(--headline-to) 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+  }
+}
+
 .hero__subheadline {
   max-width: 52ch;
   margin-bottom: clamp(26px, 3.6vh, 36px);
@@ -794,12 +1061,14 @@ body.menu-open {
   inset: 0;
   content: "";
   pointer-events: none;
-  background-image: radial-gradient(rgba(150, 190, 255, 0.2) 1px, transparent 1.4px);
+  background-image: radial-gradient(var(--grid-dot) 1px, transparent 1.4px);
   background-size: 28px 28px;
   mask-image: radial-gradient(70% 70% at 75% 45%, #000, transparent 75%);
   -webkit-mask-image: radial-gradient(70% 70% at 75% 45%, #000, transparent 75%);
 }
 
+/* Duas luzes: azul (organizado) à direita e âmbar (solto) à esquerda —
+   as mesmas cores do gráfico, como uma assinatura. */
 .hero__halo {
   position: absolute;
   z-index: 0;
@@ -809,15 +1078,18 @@ body.menu-open {
   aspect-ratio: 1;
   border-radius: 50%;
   background:
-    radial-gradient(circle at 50% 50%, rgba(24, 100, 220, 0.3), rgba(24, 100, 220, 0.08) 44%, transparent 68%);
+    radial-gradient(circle at 34% 38%, var(--halo-amber), transparent 46%),
+    radial-gradient(circle at 62% 60%, var(--halo-blue-a), var(--halo-blue-b) 46%, transparent 70%);
   filter: blur(80px);
   will-change: transform;
 }
 
 .button {
+  position: relative;
   display: inline-flex;
   align-items: center;
   justify-content: center;
+  overflow: hidden;
   min-height: 52px;
   padding: 14px 26px;
   border: 1px solid transparent;
@@ -827,26 +1099,28 @@ body.menu-open {
   font-weight: 600;
   letter-spacing: -0.01em;
   line-height: 1;
-  transition: transform 0.25s var(--ease), background 0.3s ease, border-color 0.3s ease, color 0.3s ease;
+  transition: transform 0.25s var(--ease), background 0.3s ease, border-color 0.3s ease, color 0.3s ease, box-shadow 0.3s ease;
 }
 
 .button--primary {
-  background: var(--text);
-  color: #000;
+  background: var(--solid);
+  color: var(--on-solid);
 }
 
 .button--primary:hover {
-  background: #e6e6eb;
+  background: var(--solid-hover);
+  box-shadow: var(--solid-glow);
 }
 
 .button--ghost {
   border-color: var(--border-strong);
-  background: rgba(255, 255, 255, 0.03);
+  background: var(--surface);
   backdrop-filter: blur(12px);
 }
 
 .button--ghost:hover {
-  border-color: rgba(255, 255, 255, 0.34);
+  transform: translateY(-1px);
+  border-color: var(--border-hover);
   background: var(--surface-hover);
 }
 
@@ -861,7 +1135,7 @@ body.menu-open {
   width: 22px;
   height: 34px;
   transform: translateX(-50%);
-  border: 1px solid rgba(255, 255, 255, 0.22);
+  border: 1px solid var(--border-strong);
   border-radius: 999px;
 }
 
@@ -883,12 +1157,12 @@ body.menu-open {
   100% { transform: translate(-50%, 13px); opacity: 0; }
 }
 
-/* 6. Faixa de tecnologias */
+/* 7. Faixa de tecnologias */
 .tech-strip {
   position: relative;
   overflow: hidden;
   border-block: 1px solid var(--border);
-  background: linear-gradient(180deg, rgba(255, 255, 255, 0.022), transparent);
+  background: linear-gradient(180deg, var(--surface), transparent);
   mask-image: linear-gradient(90deg, transparent, #000 10%, #000 90%, transparent);
   -webkit-mask-image: linear-gradient(90deg, transparent, #000 10%, #000 90%, transparent);
 }
@@ -907,7 +1181,7 @@ body.menu-open {
   display: flex;
   flex-shrink: 0;
   align-items: center;
-  padding-block: 17px;
+  padding-block: 18px;
 }
 
 .tech-strip__item {
@@ -934,7 +1208,7 @@ body.menu-open {
   to { transform: translateX(-50%); }
 }
 
-/* 7. Projetos */
+/* 8. Projetos */
 .projects__grid {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -949,7 +1223,7 @@ body.menu-open {
   border: 1px solid var(--border);
   border-radius: var(--radius-lg);
   background: var(--panel);
-  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.05);
+  box-shadow: inset 0 1px 0 var(--panel-edge), var(--shadow-card);
   transition: transform 0.6s var(--ease), border-color 0.6s var(--ease), background 0.6s var(--ease), box-shadow 0.6s var(--ease);
 }
 
@@ -963,8 +1237,30 @@ body.menu-open {
 .project-card:hover {
   transform: translateY(-6px);
   border-color: var(--border-strong);
-  background: #0a1222;
-  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.08), 0 24px 60px -28px rgba(41, 151, 255, 0.35);
+  background: var(--panel-hover);
+  box-shadow: inset 0 1px 0 var(--panel-edge), var(--shadow-card-hover);
+}
+
+/* Anel de gradiente (azul → âmbar) que acende no hover */
+.project-card::before {
+  position: absolute;
+  z-index: 3;
+  inset: 0;
+  padding: 1px;
+  border-radius: inherit;
+  background: linear-gradient(140deg, var(--accent) 0%, transparent 32%, transparent 66%, var(--loose) 100%);
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  mask-composite: exclude;
+  content: "";
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.5s var(--ease);
+}
+
+.project-card:hover::before {
+  opacity: 1;
 }
 
 .project-card__media {
@@ -995,7 +1291,29 @@ body.menu-open {
   transform: scale(1.035);
 }
 
+/* Numeral editorial no canto da arte */
+.project-card__num {
+  position: absolute;
+  top: 18px;
+  right: 24px;
+  color: var(--card-num);
+  font-size: clamp(2.4rem, 4vw, 3.6rem);
+  font-weight: 700;
+  font-stretch: 118%;
+  letter-spacing: -0.05em;
+  line-height: 1;
+  font-variant-numeric: tabular-nums;
+  pointer-events: none;
+  transition: color 0.5s var(--ease);
+}
+
+.project-card:hover .project-card__num {
+  color: var(--card-num-hover);
+}
+
 .project-card__body {
+  position: relative;
+  z-index: 2;
   display: flex;
   flex: 1;
   flex-direction: column;
@@ -1022,7 +1340,7 @@ body.menu-open {
   padding: 2px 9px;
   border-radius: 6px;
   background: var(--accent-soft);
-  color: #8cc6ff;
+  color: var(--accent-text);
   font-weight: 600;
 }
 
@@ -1069,6 +1387,11 @@ body.menu-open {
   transition: color 0.25s ease, background 0.25s ease, border-color 0.25s ease;
 }
 
+.project-card:hover .project-card__tag {
+  border-color: var(--border-strong);
+  color: var(--text);
+}
+
 .project-card__links {
   display: flex;
   flex-wrap: wrap;
@@ -1089,7 +1412,7 @@ body.menu-open {
 }
 
 .project-card__link:hover {
-  color: var(--accent);
+  color: var(--accent-strong);
 }
 
 .project-card__stretched-link::after {
@@ -1098,7 +1421,7 @@ body.menu-open {
   content: "";
 }
 
-/* 8. Sobre */
+/* 9. Sobre */
 .about__grid {
   display: grid;
   grid-template-columns: minmax(280px, 0.78fr) minmax(0, 1.22fr);
@@ -1115,6 +1438,7 @@ body.menu-open {
   border: 1px solid var(--border);
   border-radius: var(--radius-xl);
   background: var(--bg-elev);
+  box-shadow: var(--shadow-card);
 }
 
 .about__media > img {
@@ -1173,7 +1497,7 @@ body.menu-open {
   transform: translateY(-50%);
   border: 1px solid rgba(255, 255, 255, 0.22);
   border-radius: 50%;
-  background: rgba(0, 0, 0, 0.42);
+  background: var(--scrim);
   backdrop-filter: blur(14px);
   -webkit-backdrop-filter: blur(14px);
   color: #fff;
@@ -1202,7 +1526,7 @@ body.menu-open {
 
 .gallery__btn:hover {
   border-color: rgba(255, 255, 255, 0.42);
-  background: rgba(0, 0, 0, 0.7);
+  background: var(--scrim-hover);
 }
 
 .gallery__dots {
@@ -1287,7 +1611,7 @@ body.menu-open {
   color: var(--text);
 }
 
-/* História completa sob demanda: 424 palavras que não empurram o conteúdo */
+/* História completa sob demanda */
 .about__more {
   margin: 1.4em 0;
   border-top: 1px solid var(--border);
@@ -1400,7 +1724,7 @@ body.menu-open {
   display: none;
 }
 
-/* 9. Experiência */
+/* 10. Experiência */
 .experience {
   border-top: 1px solid var(--border);
   background: linear-gradient(180deg, var(--panel), transparent 70%);
@@ -1450,7 +1774,7 @@ body.menu-open {
 
 .timeline__item:first-child::before {
   background: var(--accent);
-  box-shadow: 0 0 0 4px rgba(41, 151, 255, 0.14), 0 0 20px rgba(41, 151, 255, 0.55);
+  box-shadow: 0 0 0 4px var(--accent-glow-a), 0 0 20px var(--accent-glow-b);
 }
 
 /* A trilha acende conforme a leitura avança */
@@ -1532,7 +1856,7 @@ body.menu-open {
   color: var(--text);
 }
 
-/* 10. Contato e rodapé */
+/* 11. Contato e rodapé */
 .contact {
   overflow: hidden;
   border-top: 1px solid var(--border);
@@ -1546,7 +1870,7 @@ body.menu-open {
   width: 72vw;
   aspect-ratio: 1;
   border-radius: 50%;
-  background: radial-gradient(circle, rgba(41, 151, 255, 0.16), transparent 66%);
+  background: radial-gradient(circle, var(--halo-blue-a), transparent 66%);
   filter: blur(120px);
   content: "";
   pointer-events: none;
@@ -1558,7 +1882,7 @@ body.menu-open {
   inset: 0;
   content: "";
   pointer-events: none;
-  background-image: radial-gradient(rgba(150, 190, 255, 0.2) 1px, transparent 1.4px);
+  background-image: radial-gradient(var(--grid-dot) 1px, transparent 1.4px);
   background-size: 28px 28px;
   mask-image: radial-gradient(60% 75% at 88% 40%, #000, transparent 72%);
   -webkit-mask-image: radial-gradient(60% 75% at 88% 40%, #000, transparent 72%);
@@ -1576,6 +1900,15 @@ body.menu-open {
   font-stretch: 118%;
   letter-spacing: -0.04em;
   line-height: 0.98;
+}
+
+@supports ((-webkit-background-clip: text) or (background-clip: text)) {
+  .contact h2 {
+    background-image: linear-gradient(120deg, var(--text) 40%, var(--contact-headline-to) 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+  }
 }
 
 .contact__body {
@@ -1612,7 +1945,7 @@ body.menu-open {
 
 .contact__email:hover,
 .contact__email:focus-visible {
-  color: #fff;
+  color: var(--accent-text);
   background-size: 100% 3px;
 }
 
@@ -1637,7 +1970,7 @@ body.menu-open {
 
 .social-link:hover {
   transform: translateY(-2px);
-  border-color: rgba(255, 255, 255, 0.32);
+  border-color: var(--border-hover);
   background: var(--surface-hover);
 }
 
@@ -1706,9 +2039,6 @@ body.menu-open {
     transition: none;
   }
 }
-
-/* A cascata de entrada do hero é definida por --reveal-delay no render.js,
-   para não depender da posição do elemento no DOM. */
 
 /* 13. Responsivo */
 @media (max-width: 1000px) {
@@ -1880,7 +2210,7 @@ body.menu-open {
 
 @media (max-width: 480px) {
   .nav__name {
-    max-width: 42vw;
+    max-width: 38vw;
   }
 
   .hero__actions {
@@ -1951,7 +2281,7 @@ body.menu-open {
   height: 2px;
   transform: scaleX(0);
   transform-origin: 0 50%;
-  background: linear-gradient(90deg, var(--accent), rgba(41, 151, 255, 0.35));
+  background: linear-gradient(90deg, var(--accent), var(--loose));
   pointer-events: none;
 }
 
@@ -1964,16 +2294,11 @@ body.menu-open {
 }
 
 html.is-scrolled .site-header {
-  border-bottom-color: rgba(255, 255, 255, 0.11);
-  background: rgba(0, 0, 0, 0.86);
+  border-bottom-color: var(--header-border-scrolled);
+  background: var(--header-bg-scrolled);
 }
 
 /* 14.3 Spotlight que segue o cursor nos cards */
-.project-card__body {
-  position: relative;
-  z-index: 2;
-}
-
 .project-card::after {
   position: absolute;
   z-index: 1;
@@ -1983,7 +2308,7 @@ html.is-scrolled .site-header {
   pointer-events: none;
   background: radial-gradient(
     460px circle at var(--mx, 50%) var(--my, 0%),
-    rgba(41, 151, 255, 0.12),
+    var(--accent-soft),
     transparent 62%
   );
   transition: opacity 0.5s var(--ease);
@@ -1994,11 +2319,6 @@ html.is-scrolled .site-header {
 }
 
 /* 14.4 Brilho que atravessa o botão primário */
-.button {
-  position: relative;
-  overflow: hidden;
-}
-
 .button--primary::after {
   position: absolute;
   inset: 0;
@@ -2172,13 +2492,17 @@ html.is-scrolled .site-header {
 
 /* 17. Impressão — Ctrl+P gera um currículo limpo em PDF */
 @media print {
-  :root {
+  :root,
+  :root[data-theme="light"],
+  :root[data-theme="dark"] {
     --bg: #ffffff;
     --bg-elev: #ffffff;
+    --panel: #ffffff;
     --text: #111111;
     --text-dim: #333333;
     --text-faint: #555555;
     --accent: #0b5cad;
+    --accent-text: #0b5cad;
     --border: rgba(0, 0, 0, 0.2);
     --border-strong: rgba(0, 0, 0, 0.45);
     color-scheme: light;
@@ -2198,6 +2522,7 @@ html.is-scrolled .site-header {
   .scroll-progress,
   .load-notice,
   .skip-link,
+  .theme-toggle,
   .hero__halo,
   .hero::before,
   .hero::after,
@@ -2241,6 +2566,12 @@ html.is-scrolled .site-header {
   .hero h1 {
     margin-bottom: 10px;
     font-size: 26pt;
+  }
+
+  .hero h1,
+  .contact h2 {
+    background-image: none;
+    color: #111;
   }
 
   .hero__subheadline {
@@ -2354,3 +2685,49 @@ html.is-scrolled .site-header {
   }
 }
 
+/* 18. Troca de tema
+   18.1 — Com View Transitions: a cor nova "brota" em círculo a partir do botão.
+   18.2 — Sem suporte: uma classe temporária faz todas as cores transicionarem juntas. */
+
+/* 18.1 Revelação circular */
+::view-transition-group(root) {
+  animation: none;
+}
+
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation: none;
+  mix-blend-mode: normal;
+}
+
+::view-transition-old(root) {
+  z-index: -1;
+}
+
+::view-transition-new(root) {
+  z-index: 1;
+  animation: theme-reveal 0.7s var(--ease);
+}
+
+@keyframes theme-reveal {
+  from {
+    clip-path: circle(0px at var(--reveal-x, 50%) var(--reveal-y, 50%));
+  }
+  to {
+    clip-path: circle(160vmax at var(--reveal-x, 50%) var(--reveal-y, 50%));
+  }
+}
+
+/* 18.2 Degradê suave de cores quando não há View Transitions */
+html.theme-anim,
+html.theme-anim *,
+html.theme-anim *::before,
+html.theme-anim *::after {
+  transition:
+    background-color 0.45s var(--ease),
+    color 0.45s var(--ease),
+    border-color 0.45s var(--ease),
+    box-shadow 0.45s var(--ease),
+    fill 0.45s var(--ease),
+    stroke 0.45s var(--ease) !important;
+}

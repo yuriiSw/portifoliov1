@@ -1,0 +1,13 @@
+# Artefatos locais de ferramentas e revisão
+debug.log
+visual-check/
+
+# Sistema
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Dependências e builds (caso o projeto ganhe tooling)
+node_modules/
+dist/
+build/

@@ -1,5 +1,6 @@
 import { loadContent, renderPortfolio } from './render.js';
 import { setupHeroViz } from './hero-viz.js';
+import { setupTheme } from './theme.js';
 
 function setupMenu() {
   const button = document.querySelector('[data-menu-button]');
@@ -321,6 +322,9 @@ function safe(fn) {
 }
 
 async function init() {
+  // O tema funciona mesmo se o conteúdo falhar: o botão vive no HTML estático.
+  setupTheme();
+
   const content = await loadContent();
 
   if (!content) {

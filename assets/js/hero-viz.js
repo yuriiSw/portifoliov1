@@ -1,12 +1,20 @@
 /* Gráfico do hero: registros soltos (âmbar) se organizam em colunas (azul).
    O cursor bagunça o que estiver por perto e tudo volta para o lugar.
-   É ilustrativo: não representa dados reais, por isso não tem eixos nem valores. */
+   É ilustrativo: não representa dados reais, por isso não tem eixos nem valores.
+   As cores vêm dos tokens CSS (--viz-*): o gráfico acompanha o tema claro/escuro. */
 
 const COLUMNS = [3, 4, 3, 5, 6, 5, 7, 8, 7, 9, 10, 9, 11, 13];
 const ROWS = Math.max(...COLUMNS);
-const LOOSE = [255, 176, 64];
-const SORTED = [41, 151, 255];
-const PEAK = [178, 217, 255];
+
+function readColor(token, fallback) {
+  const raw = getComputedStyle(document.documentElement).getPropertyValue(token).trim();
+  const parts = raw.split(/\s+/).map(Number);
+  return parts.length === 3 && parts.every(Number.isFinite) ? parts : fallback;
+}
+
+let LOOSE = readColor('--viz-loose', [255, 176, 64]);
+let SORTED = readColor('--viz-sorted', [41, 151, 255]);
+let PEAK = readColor('--viz-peak', [178, 217, 255]);
 
 const mix = (from, to, t) => from.map((value, i) => Math.round(value + (to[i] - value) * t));
 
@@ -154,6 +162,14 @@ export function setupHeroViz() {
   if ('ResizeObserver' in window) new ResizeObserver(refresh).observe(canvas);
   else window.addEventListener('resize', refresh, { passive: true });
   refresh();
+
+  // Tema trocado: relê os tokens e repinta com as novas cores.
+  window.addEventListener('themechange', () => {
+    LOOSE = readColor('--viz-loose', LOOSE);
+    SORTED = readColor('--viz-sorted', SORTED);
+    PEAK = readColor('--viz-peak', PEAK);
+    refresh();
+  });
 
   // A montagem só começa quando o gráfico aparece (no celular ele fica abaixo da dobra).
   if (!seen) {
