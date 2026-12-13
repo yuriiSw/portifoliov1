@@ -320,6 +320,38 @@ function safe(fn) {
   }
 }
 
+/* O portfólio só é montado quando a pré-abertura libera o acesso.
+   Se a intro não existir ou não executar, o site nunca fica preso. */
+function whenIntroReady() {
+  const overlay = document.querySelector('[data-intro]');
+  if (!overlay) return Promise.resolve();
+
+  return new Promise((resolve) => {
+    let settled = false;
+
+    const done = () => {
+      if (settled) return;
+      settled = true;
+      window.clearInterval(watchdog);
+      window.removeEventListener('intro:exit', done);
+      document.documentElement.classList.remove('is-intro');
+      resolve();
+    };
+
+    window.addEventListener('intro:exit', done, { once: true });
+
+    // Se o módulo da intro falhar, remove o overlay e segue em frente.
+    const watchdog = window.setInterval(() => {
+      if (!overlay.isConnected || !overlay.dataset.state) {
+        overlay.remove();
+        done();
+      }
+    }, 400);
+
+    if (!overlay.isConnected || !overlay.dataset.state) done();
+  });
+}
+
 async function init() {
   const content = await loadContent();
 
@@ -328,6 +360,8 @@ async function init() {
     document.getElementById('fallback')?.removeAttribute('hidden');
     return;
   }
+
+  await whenIntroReady();
 
   renderPortfolio(content);
   document.documentElement.classList.add('js-ready');

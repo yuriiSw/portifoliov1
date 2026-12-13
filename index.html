@@ -30,13 +30,67 @@
 
     <link rel="icon" href="./favicon.svg" type="image/svg+xml">
     <link rel="preload" href="./assets/fonts/archivo-latin.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="stylesheet" href="./assets/css/intro.css">
     <link rel="stylesheet" href="./assets/css/styles.css">
     <title>Yuri Woycick — Analista de Suporte Júnior</title>
+    <script>
+      /* Trava o scroll enquanto a pré-abertura estiver ativa.
+         A classe é removida por assets/js/intro.js ao final do boot. */
+      document.documentElement.classList.add('is-intro');
+
+      /* Rede de segurança: se o módulo da intro não executar (ex.: abertura
+         por file://), o site nunca pode ficar bloqueado atrás do overlay. */
+      window.setTimeout(function () {
+        var overlay = document.querySelector('[data-intro]');
+        if (overlay && !overlay.dataset.state) {
+          overlay.remove();
+          document.documentElement.classList.remove('is-intro');
+        }
+      }, 3000);
+    </script>
     <noscript>
       <style>#fallback{display:block!important}</style>
     </noscript>
   </head>
   <body id="top">
+    <!-- Pré-abertura cyberpunk: sequência de boot antes do portfólio -->
+    <div class="intro" data-intro role="dialog" aria-modal="true" aria-label="Inicializando acesso ao portfólio" tabindex="-1">
+      <div class="intro__bg" aria-hidden="true"></div>
+      <div class="intro__grid" aria-hidden="true"></div>
+      <div class="intro__scanlines" aria-hidden="true"></div>
+      <div class="intro__vignette" aria-hidden="true"></div>
+
+      <div class="intro__frame">
+        <header class="intro__top">
+          <p class="intro__logo" data-text="MAHIMAHI//SYS" aria-hidden="true">MAHIMAHI<span>//</span>SYS</p>
+          <p class="intro__meta">
+            <span class="intro__ver">v4.2.1</span>
+            <span class="intro__clock" data-intro-clock>--:--:--</span>
+          </p>
+        </header>
+
+        <pre class="intro__term" data-intro-term aria-hidden="true"></pre>
+
+        <div class="intro__progress" aria-hidden="true">
+          <div class="intro__bar"><span data-intro-bar></span></div>
+          <span class="intro__pct" data-intro-pct>000%</span>
+        </div>
+
+        <p class="intro__status" data-intro-status aria-live="polite">INICIALIZANDO...</p>
+
+        <p class="intro__granted" data-intro-granted hidden>
+          <span class="intro__granted-tag">ACESSO CONCEDIDO</span>
+          <span class="intro__granted-sub">BEM-VINDO(A) AO NODE YURI.WOYCICK</span>
+        </p>
+
+        <footer class="intro__actions">
+          <button class="intro__skip" type="button" data-intro-skip>PULAR ▸▸</button>
+          <button class="intro__enter" type="button" data-intro-enter hidden>ENTRAR ▸</button>
+        </footer>
+      </div>
+    </div>
+    <noscript><style>.intro{display:none!important}</style></noscript>
+
     <a class="skip-link" href="#conteudo">Ir para o conteúdo</a>
 
     <header class="site-header" data-header>
@@ -132,6 +186,7 @@
       <style>#fallback{display:block!important}</style>
     </noscript>
 
+    <script type="module" src="./assets/js/intro.js"></script>
     <script type="module" src="./assets/js/main.js"></script>
   </body>
 </html>
